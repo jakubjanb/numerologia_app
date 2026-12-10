@@ -1,0 +1,20 @@
+<?php
+/**
+ * Shortcodes. Each one calls the render function of its tool, which the
+ * blocks will also use.
+ *
+ * @package Numerologia
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Registers the shortcodes. The tools have no attributes, so the shortcodes
+ * ignore any that are given.
+ */
+function numerologia_register_shortcodes() {
+	add_shortcode( 'numerologia_kalkulator', 'numerologia_render_calculator' );
+}
+add_action( 'init', 'numerologia_register_shortcodes' );

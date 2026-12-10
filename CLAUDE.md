@@ -97,7 +97,7 @@ Strona docelowa już istnieje i działa na WordPressie.
 ## Ustalone poprawki względem prototypu
 
 1. **Й i Ё.** Normalizacja zamienia je na И i Е, przez co dostają złe wartości (Gematrikon 20 → 10 i 7 → 6). Poprawka: jeśli oryginalny znak ma w `letterValues.json` inne wartości niż znormalizowany, liczymy oryginał. Dotyczy to tylko Й, й, Ё i ё, a pozostałe litery (np. polskie) liczymy i pokazujemy w analizie samogłosek tak jak prototyp. Po poprawce Й jest spółgłoską z Somą 2, a Ё samogłoską z Somą 7.
-2. **Apostrof.** Przy liczeniu pomijamy każdą odmianę apostrofu: ' ’ ʼ ´ oraz grawis (U+0060). „O'Connor” liczymy jak „OConnor”. W tabeli nie ma wtedy wiersza „N/A”, a na wykresie punktu 0. Nagłówek pokazuje imię tak, jak je wpisano. Ten ostatni punkt to propozycja, która czeka na potwierdzenie.
+2. **Apostrof.** Przy liczeniu pomijamy każdą odmianę apostrofu: ' ’ ʼ ´ oraz grawis (U+0060). „O'Connor” liczymy jak „OConnor”. W tabeli nie ma wtedy wiersza „N/A”, a na wykresie punktu 0. Nagłówki i tytuły (nad tabelą, kwadratem, analizą i wykresem, także w PDF) pokazują imię tak, jak je wpisano, np. „O'Connor” albo „Anna-Maria”. Tabela i wykres pokazują tylko liczone litery. Potwierdził to użytkownik.
 3. **Identyfikatory elementów.** Nie budujemy ich z wpisanego tekstu, bo właśnie przez to apostrof zawiesza dziś kwadraty. Dane użytkownika wstawiamy przez `textContent`, nigdy przez `innerHTML`.
 4. **Znaki, które nie są literami** (myślnik, kropka, cyfry itp.), pomijamy tak jak apostrof. „Anna-Maria” liczymy jak „AnnaMaria”, czyli jako jedno słowo. Litery spoza obsługiwanych alfabetów (np. Ї, Ø) nadal dają w tabeli wiersz „N/A” i punkt 0 na wykresie.
 5. **Zapis znaków.** Przed obliczeniami ujednolicamy tekst do postaci Unicode NFC. Dzięki temu tekst wklejony jako „litera + osobny znak diakrytyczny” liczy się i wyświetla tak samo jak wpisany z klawiatury.
@@ -115,13 +115,13 @@ Strona docelowa już istnieje i działa na WordPressie.
   - bez Tailwinda i Google Fonts,
   - `font-family: inherit` i rozmiary w `em`,
   - ramki i tła liczone z `currentColor` przez `color-mix()`,
-  - przyciski z klasą `wp-element-button`,
+  - przyciski z klasą `wp-element-button` w motywach blokowych; w klasycznych zwykły `button`, bo tam ta klasa zastępuje kolory motywu domyślnym szarym WordPressa (np. w Astrze). Klasę wybiera PHP (`numerologia_button_class()`), a JS ją kopiuje,
   - klasy z prefiksem `nmr-` i niska specyficzność selektorów (`:where()`).
 
-  Kolory znaczeniowe (zielony, czerwony, fioletowy) zostają.
+  Kolory znaczeniowe (zielony, czerwony, fioletowy) zostają, zmieszane w 25% z kolorem tekstu, żeby były czytelne także na ciemnym tle. PDF ma zawsze jasne, stałe kolory jak w prototypie, niezależnie od motywu.
 - **Biblioteki:** Chart.js, jsPDF i html2canvas jak w prototypie, ale dołączone do wtyczki zamiast ładowane z CDN. Ładujemy je tylko tam, gdzie są potrzebne.
 - **Dane:** `letterValues.json` i `specialNumbers.json` leżą w folderze wtyczki i trafiają do skryptu z PHP, bez `fetch`. W `specialNumbers.json` zamiast klas Tailwinda są kategorie `master`, `perfect` i `fatal`.
-- **Tłumaczenia:** teksty źródłowe po angielsku, przez funkcje tłumaczeń WordPressa (`__()` w PHP, `wp.i18n` w JS), oraz polskie tłumaczenie `pl_PL`.
+- **Tłumaczenia:** teksty źródłowe po angielsku, przez funkcje tłumaczeń WordPressa (`__()` w PHP, `wp.i18n` w JS), oraz polskie tłumaczenie `pl_PL` w `numerologia/languages/`. Pliki `.pot`, `.mo` i `.json` odświeża `npm run i18n`.
 - **Zasoby** (skrypty i style) ładują się tylko na stronach, na których jest narzędzie.
 - **Prywatność:** imiona i daty nie są wysyłane na serwer ani nigdzie zapisywane.
 - **Bezpieczeństwo:** w PHP escapowanie wyjścia (`esc_html`, `esc_attr`) i sanityzacja atrybutów shortcode'ów.

@@ -1,0 +1,243 @@
+/**
+ * Numerologia: styles shared by all tools.
+ *
+ * - Typography comes from the theme: font-family: inherit, sizes in em.
+ * - Borders and fills are mixed from currentColor with color-mix(), so they
+ *   fit light and dark themes.
+ * - Layout rules use :where() (zero specificity), so any theme rule wins.
+ *   Only rules that carry meaning (colors of results, hidden panels) use a
+ *   plain class.
+ * - Buttons also have the theme class wp-element-button.
+ * - All classes start with nmr-.
+ *
+ * @package Numerologia
+ */
+
+/* Colors. Meaning colors (green, red, purple) are mixed with the text color,
+   so they stay readable on light and dark backgrounds. */
+:where(.nmr-tool) {
+	--nmr-green: color-mix(in srgb, #16a34a 75%, currentColor);
+	--nmr-red: color-mix(in srgb, #dc2626 75%, currentColor);
+	--nmr-purple: color-mix(in srgb, #9333ea 75%, currentColor);
+	--nmr-muted: color-mix(in srgb, currentColor 72%, transparent);
+	--nmr-border: color-mix(in srgb, currentColor 25%, transparent);
+	--nmr-fill: color-mix(in srgb, currentColor 6%, transparent);
+	--nmr-fill-strong: color-mix(in srgb, currentColor 12%, transparent);
+	--nmr-fill-subtle: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.nmr-green {
+	color: var(--nmr-green);
+}
+
+.nmr-red {
+	color: var(--nmr-red);
+}
+
+.nmr-purple {
+	color: var(--nmr-purple);
+}
+
+.nmr-muted {
+	color: var(--nmr-muted);
+}
+
+.nmr-tool [hidden] {
+	display: none !important;
+}
+
+/* Form */
+:where(.nmr-form) {
+	margin-block-end: 2em;
+}
+
+:where(.nmr-label) {
+	display: block;
+	margin-block-end: 0.5em;
+	font-weight: 600;
+}
+
+:where(.nmr-input) {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.5em 0.75em;
+	border: 1px solid var(--nmr-border);
+	border-radius: 0.5em;
+	background: transparent;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+}
+
+:where(.nmr-actions) {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1em;
+	margin-block: 1em;
+}
+
+:where(.nmr-message) {
+	margin: 0;
+	text-align: center;
+}
+
+/* Results. Spacing is set on the plugin's own div elements: themes often
+   set margins on p, table and headings, which would win over :where(). */
+:where(.nmr-results > * + *) {
+	margin-block-start: 2em;
+}
+
+:where(.nmr-heading, .nmr-subheading) {
+	margin-block: 0 0.75em;
+	text-align: center;
+}
+
+:where(.nmr-section) {
+	margin-block-start: 1.5em;
+}
+
+:where(.nmr-card) {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 1em;
+	border: 1px solid var(--nmr-border);
+	border-radius: 0.5em;
+	background: var(--nmr-fill-subtle);
+}
+
+/* Tables */
+:where(.nmr-table) {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+	font-family: inherit;
+}
+
+:where(.nmr-table th, .nmr-table td) {
+	padding: 0.75em;
+	border: 1px solid var(--nmr-border);
+	text-align: center;
+}
+
+:where(.nmr-table th) {
+	background: var(--nmr-fill);
+	font-weight: 600;
+}
+
+:where(.nmr-gnps thead th) {
+	font-size: 0.875em;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+:where(.nmr-gnps .nmr-letter) {
+	background: var(--nmr-fill-strong);
+	font-weight: 700;
+}
+
+:where(.nmr-gnps .nmr-total td) {
+	background: var(--nmr-fill-strong);
+	font-weight: 700;
+}
+
+:where(.nmr-gnps .nmr-step td) {
+	background: var(--nmr-fill-subtle);
+	font-weight: 600;
+}
+
+:where(.nmr-gnps .nmr-step .nmr-letter) {
+	background: var(--nmr-fill-strong);
+}
+
+:where(.nmr-vowels) {
+	max-width: 37.5em;
+}
+
+:where(.nmr-vowels td:first-child) {
+	font-weight: 500;
+}
+
+/* Chart */
+:where(.nmr-chart) {
+	margin-block-start: 1em;
+	text-align: center;
+}
+
+:where(.nmr-chart-canvas) {
+	position: relative;
+	max-width: 52em;
+	margin: 0 auto 1em;
+}
+
+:where(.nmr-cycle) {
+	font-size: 1.125em;
+	font-weight: 600;
+}
+
+/* Animation */
+:where(.nmr-fade-in) {
+	animation: nmr-fade-in 0.6s 0.3s ease-out both;
+}
+
+@keyframes nmr-fade-in {
+
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:where(.nmr-fade-in) {
+		animation: none;
+	}
+}
+
+/* PDF. html2canvas draws a copy of the element with the class nmr-pdf
+   (ui.capture() in assets/js/tools/ui.js). Fixed light colors as in the
+   prototype, whatever the theme; no color-mix(), which html2canvas 1.4.1
+   cannot parse; no animation. !important is used only here, on that copy. */
+.nmr-pdf {
+	--nmr-green: #16a34a;
+	--nmr-red: #dc2626;
+	--nmr-purple: #9333ea;
+	--nmr-muted: #4b5563;
+	--nmr-border: #d1d5db;
+	--nmr-fill: #f3f4f6;
+	--nmr-fill-strong: #e5e7eb;
+	--nmr-fill-subtle: #f9fafb;
+	background: #fff;
+	color: #1f2937;
+}
+
+.nmr-pdf * {
+	border-color: var(--nmr-border) !important;
+	color: inherit !important;
+	animation: none !important;
+}
+
+.nmr-pdf .nmr-green {
+	color: var(--nmr-green) !important;
+}
+
+.nmr-pdf .nmr-red {
+	color: var(--nmr-red) !important;
+}
+
+.nmr-pdf .nmr-purple {
+	color: var(--nmr-purple) !important;
+}
+
+.nmr-pdf .nmr-muted {
+	color: var(--nmr-muted) !important;
+}
+
+.nmr-pdf.nmr-chart {
+	padding-block-end: 20px;
+}

@@ -11,7 +11,7 @@ Obecnie to prototyp w postaci statycznych stron HTML. Powstaje z niego wtyczka W
 | `prototype/` | prototyp: strony HTML narzędzi, dane liter (`letterValues.json`) i liczb specjalnych (`specialNumbers.json`). Punkt odniesienia, nie zmieniamy go. |
 | `docs/` | plan prac i dzienniki etapów |
 | `CLAUDE.md` | cele, reguły obliczeń i decyzje projektu |
-| `numerologia/` | kod wtyczki, czyli dokładnie to, co trafi do paczki `.zip` (na razie nagłówek, dane liter i rdzeń obliczeń) |
+| `numerologia/` | kod wtyczki, czyli dokładnie to, co trafi do paczki `.zip` (na razie rdzeń obliczeń i kalkulator G-NPS jako shortcode `[numerologia_kalkulator]`) |
 | `package.json`, `.wp-env.json` | skrypty i konfiguracja lokalnego WordPressa |
 | `tests/` | automatyczne testy obliczeń, które porównują rdzeń z prototypem; uruchamiasz je poleceniem `npm test` |
 | `dist/` | *(powstanie)* gotowa paczka `.zip`, ignorowana przez git |
@@ -50,3 +50,15 @@ npm run env:stop    # wyłącza go; treści i ustawienia zostają
 - Panel: http://localhost:8888/wp-admin, login `admin`, hasło `password`
 
 Wtyczka z folderu `numerologia/` jest podpięta bezpośrednio, więc zmiany w plikach widać po odświeżeniu strony. Polecenia WP-CLI uruchamiasz tak: `npx wp-env run cli wp <polecenie>`, np. `npx wp-env run cli wp plugin list`.
+
+Strona testowa z dwoma kalkulatorami: http://localhost:8888/kalkulator/
+
+## Tłumaczenia
+
+Teksty wtyczki są po angielsku, a polskie tłumaczenie leży w `numerologia/languages/numerologia-pl_PL.po`. Po zmianie tekstów w kodzie (przy włączonym WordPressie):
+
+```sh
+npm run i18n
+```
+
+Polecenie przez WP-CLI w wp-env tworzy szablon `numerologia.pot`, dopisuje nowe teksty do pliku `.po` i odświeża pliki `.mo` (PHP) oraz `.json` (JavaScript). Nowe teksty tłumaczysz w pliku `.po` (pole `msgstr`), a potem uruchamiasz `npm run i18n` jeszcze raz.

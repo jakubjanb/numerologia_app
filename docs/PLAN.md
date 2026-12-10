@@ -3,7 +3,7 @@
 > To jest plan żywy. Po każdym etapie agent uzupełnia dziennik i w razie potrzeby poprawia opisy oraz prompty kolejnych etapów.
 > Cele, reguły obliczeń i decyzje są w [CLAUDE.md](../CLAUDE.md). Ten plik opisuje, **jak i w jakiej kolejności** to zrobić.
 
-Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 3)
+Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 4)
 
 ## Jak korzystać z planu
 
@@ -55,11 +55,12 @@ numerologia_app/
 ├── numerologia/            wtyczka: dokładnie to, co trafi do .zip
 │   ├── numerologia.php     plik główny (nagłówek wtyczki, start)
 │   ├── readme.txt          opis wtyczki w formacie WordPressa
-│   ├── includes/           PHP: skrypty, shortcode'y, renderowanie narzędzi
+│   ├── includes/           PHP: assets.php (skrypty, style, dane), shortcodes.php,
+│   │                       tools/<narzędzie>.php (renderowanie formularza)
 │   ├── blocks/             po jednym folderze na narzędzie (block.json, render.php)
 │   ├── assets/
 │   │   ├── js/core/        obliczenia, bez dostępu do strony (DOM)
-│   │   ├── js/tools/       interfejs poszczególnych narzędzi
+│   │   ├── js/tools/       interfejs narzędzi i ui.js (wspólne funkcje interfejsu)
 │   │   ├── css/            wspólne style
 │   │   └── vendor/         Chart.js, jsPDF, html2canvas z licencjami
 │   ├── data/               letterValues.json, specialNumbers.json
@@ -82,7 +83,7 @@ Dlaczego tak:
 | 1 | Porządek w repo | low | ✅ 2026-12-10 |
 | 2 | Lokalny WordPress | medium | ✅ 2026-12-10 |
 | 3 | Rdzeń obliczeń i testy | high | ✅ 2026-12-10 |
-| 4 | Szkielet wtyczki i kalkulator G-NPS | high | ⬜ |
+| 4 | Szkielet wtyczki i kalkulator G-NPS | high | ✅ 2026-12-10 |
 | 5 | Kwadrat pitagorejski i magiczny | medium | ⬜ |
 | 6 | Analiza daty urodzenia i baza wiedzy | medium | ⬜ |
 | 7 | Bloki edytora | medium | ⬜ |
@@ -218,6 +219,7 @@ Szczegóły są w `CLAUDE.md`.
 - **Dwa zachowania prototypu wyglądały na błąd.** Użytkownik zdecydował je poprawić (`CLAUDE.md`, poprawki 7 i 8):
   - ß w analizie samogłosek liczone jako jedna spółgłoska zamiast „SS”: wdrożone w rdzeniu, z 4 testami (razem 183 testy),
   - czyszczenie daty przy nieistniejącym dniu w listach dla Safari: do wdrożenia w etapie 6, bo to zachowanie interfejsu.
+- **Po commicie etapu** użytkownik potwierdził: nagłówki pokazują imię tak, jak je wpisano (np. „O'Connor”). Otwartych pytań nie ma.
 - **Inne obserwacje bez wpływu na wyniki:**
   - `lifePath` w analizie daty jest liczona, ale nigdzie niepokazywana i zawsze równa liczbie daty (test to potwierdza), więc rdzeń jej nie liczy,
   - sprawdzanie daty z przyszłości jest w prototypie wykomentowane, więc takie daty przechodzą; zostawione.
@@ -261,48 +263,59 @@ Szczegóły są w `CLAUDE.md`.
 - dwa kalkulatory na jednej stronie działają niezależnie,
 - w konsoli przeglądarki i w `debug.log` nie ma błędów.
 
-**Prompt dla agenta:**
-```
-Wykonaj Etap 4 („Szkielet wtyczki i kalkulator G-NPS”) z docs/PLAN.md. Najpierw
-przeczytaj CLAUDE.md (zwłaszcza „Założenia techniczne”) i docs/PLAN.md, w tym
-dziennik etapu 3 ze wskazówkami do rdzenia. Jeśli pytanie o nagłówek przy
-apostrofie jest wciąż otwarte, zadaj je użytkownikowi na początku.
+**Dziennik (2026-12-10):**
+- **Zrobione:**
+  - `numerologia.php` (stałe, `require_once`, `load_plugin_textdomain`), `includes/assets.php`, `includes/shortcodes.php`, `includes/tools/calculator.php`,
+  - `assets/css/numerologia.css`, `assets/js/tools/ui.js` (wspólne funkcje interfejsu), `assets/js/tools/calculator.js`,
+  - `assets/vendor/`: Chart.js **4.6.3**, jsPDF 2.5.1 i html2canvas 1.4.1 z paczek npm (`npm pack`), bez zmian, z licencjami; wersje w `vendor/README.md`,
+  - tłumaczenia w `languages/` (`.pot`, `.po`, `.mo`, `.json`) i skrypt `npm run i18n`,
+  - strona testowa „Kalkulator” (ID 12, http://localhost:8888/kalkulator/) z dwoma shortcode'ami w blokach „Shortcode”.
+- **Sprawdzone** w Chrome bez okna, sterowanym skryptem przez DevTools Protocol (Node ma wbudowany WebSocket, więc nic nie instalowano), na Twenty Twenty-Five, wariancie Evening, Twenty Twenty-One, Astrze i GeneratePress:
+  - tabela, redukcje i kolory 3 kategorii (Krzysztof: 22 zielone, 166 czerwone; Michał: 28 fioletowe),
+  - analiza samogłosek, wykres z opisem cyklu, PDF (plik `numerologia_Krzysztof.pdf`, z rozwiniętą analizą i wykresem),
+  - O'Connor (nagłówek z apostrofem, bez wiersza N/A) i Ølga (wiersz N/A),
+  - Enter i przycisk, oba komunikaty błędów, dwa kalkulatory działające niezależnie.
 
-Ten etap ustala wzorce, które powtórzą kolejne narzędzia, więc trzymaj je proste.
-1. PHP (numerologia.php i includes/):
-   - zarejestruj core, CSS, biblioteki i skrypt kalkulatora,
-   - dane z numerologia/data/ przekaż przez wp_add_inline_script,
-   - shortcode [numerologia_kalkulator] wypisuje formularz (etykieta, pole,
-     przycisk) i dopiero wtedy dołącza zasoby (enqueue),
-   - funkcje mają prefiks numerologia_, a wyjście jest escapowane.
-2. Biblioteki: pobierz do numerologia/assets/vendor/ Chart.js (aktualna 4.x),
-   jsPDF 2.5.1 i html2canvas 1.4.1, w wersjach .min i z plikami licencji.
-   Wersje zapisz w vendor/README.md. Ładuj je zwykłym enqueue ze strategią defer.
-3. CSS (assets/css/numerologia.css): zasady z CLAUDE.md, czyli inherit,
-   currentColor, color-mix, wp-element-button, prefiks nmr- i :where().
-   Bez Tailwinda.
-4. JS (assets/js/tools/calculator.js): interfejs 1:1 z
-   prototype/kalkulator_numerologiczny.html, obliczenia wyłącznie z core
-   (parseWords, gnpsTable, vowelAnalysis, somaChart).
-   Każdy egzemplarz działa tylko w swoim kontenerze, bez globalnych ID, a dane
-   użytkownika wstawia przez textContent.
-5. Tłumaczenia:
-   - teksty źródłowe po angielsku: __() w PHP, wp.i18n w JS,
-     wp_set_script_translations,
-   - skrypt `npm run i18n` przez WP-CLI w wp-env tworzy .pot i odświeża
-     pliki pl_PL (.po, .mo, .json),
-   - polskie teksty mają brzmieć tak jak w prototypie.
-6. Przez WP-CLI utwórz stronę testową „Kalkulator” z dwoma shortcode'ami.
-7. Sprawdź stronę na motywach testowych, przełączając je przez WP-CLI. Ciemna opcja
-   to Twenty Twenty-Five z wariantem „Evening”: Wygląd → Edytor → Style albo
-   WP-CLI (pułapka z terminem wp_theme opisana w dzienniku etapu 2). Po sprawdzeniu
-   przywróć styl domyślny. Jeśli możesz, zrób zrzuty ekranu. Jeśli nie, poproś użytkownika o obejrzenie strony i napisz,
-   na co ma zwrócić uwagę.
-Zakończ zgodnie z „Zasadami wspólnymi”. W dzienniku opisz ustalone wzorce, z których
-mają korzystać etapy 5–7.
-```
-
-**Dziennik:** —
+  Na wszystkich motywach w konsoli nie było błędów. Były tylko 2 ostrzeżenia wydajnościowe Chrome z html2canvas (`willReadFrequently`) przy PDF; prototyp ma je tak samo. W `debug.log` nie ma błędów. Po teście przywrócono Twenty Twenty-Five z domyślnym stylem.
+- **Ustalone wzorce (etapy 5–7 mają się ich trzymać):**
+  - **PHP:**
+    - Wszystkie skrypty i style rejestruje `numerologia_register_assets()` na `init`, ze strategią `defer` i w stopce. Skrypt narzędzia ma uchwyt `numerologia-<narzędzie>`, zależy od `wp-i18n`, `numerologia-core`, `numerologia-ui` i tylko od potrzebnych bibliotek (`numerologia-chartjs`, `numerologia-jspdf`, `numerologia-html2canvas`). Zaraz po rejestracji: `wp_set_script_translations( $handle, 'numerologia', NUMEROLOGIA_DIR . 'languages' )`.
+    - Formularz renderuje `numerologia_render_<narzędzie>()` w `includes/tools/<narzędzie>.php`: zwraca HTML (bufor `ob_start`), na początku woła `numerologia_enqueue_tool( $handle )`, id pola tworzy `wp_unique_id()`, teksty idą przez `esc_html_e()` / `esc_attr_e()`, a klasy przycisku daje `numerologia_button_class()`. Pole tekstowe nie ma atrybutu `name`, więc nawet wysłany formularz nie przekaże imion serwerowi. Shortcode w `includes/shortcodes.php` wskazuje wprost tę funkcję. W etapie 7 `render.php` bloku woła tę samą funkcję.
+    - `numerologia_enqueue_tool()` dołącza styl i skrypt, a przy pierwszym wywołaniu dodaje dane jako `window.Numerologia.data` (`wp_add_inline_script( 'numerologia-core', …, 'before' )`). Musi to być `before`: skrypt z kodem `after` traci `defer`.
+  - **JS:**
+    - Plik narzędzia to funkcja wywoływana od razu (IIFE): `const { __, sprintf } = window.wp.i18n; const { core, data, ui } = window.Numerologia;`, a na końcu `document.querySelectorAll( '.nmr-<narzędzie>' ).forEach( init )`. Wszystko szuka elementów tylko w swoim kontenerze. Obliczenie uruchamia zdarzenie `submit` formularza (`preventDefault`), więc działa Enter i przycisk.
+    - `ui.js` (`window.Numerologia.ui`): `el( tag, klasa, tekst )` (zawsze `textContent`), `button( wzór, tekst )` (kopiuje klasy przycisku z PHP), `uniqueId()`, `toggle( przycisk, panel, { show, hide }, onToggle )` (atrybut `hidden`, tekst, `aria-expanded`, `aria-controls`), `error()` (komunikat z `role="alert"`), `delay()`, `capture()`.
+    - Komentarz dla tłumaczy stawiamy tuż przed `__()`, także wewnątrz `sprintf(…)`: `/* translators: %s: name as typed. */`.
+  - **CSS:**
+    - Układ w `:where()` (specyficzność 0, więc motyw wygrywa). Pojedyncza klasa tylko tam, gdzie chodzi o znaczenie: `.nmr-green`, `.nmr-red`, `.nmr-purple`, `.nmr-muted` i `[hidden]`.
+    - Kolory to zmienne na `.nmr-tool` (`--nmr-green`, `--nmr-border`, `--nmr-fill`… z `color-mix()` i `currentColor`). Nowy kolor wymaga też stałej wartości w bloku `.nmr-pdf`.
+    - Odstępy ustawiamy na własnych elementach `div` z klasą `nmr-`, a nie na `p`, `table` czy nagłówkach, bo motywy (GeneratePress, Astra) nadpisują ich marginesy. Dlatego opis cyklu jest w `div`, a tabelę samogłosek centruje układ karty (`flex`), a nie `margin: auto`.
+  - **PDF:**
+    - Zdjęcia elementów robi `ui.capture()`. html2canvas 1.4.1 nie rozumie `color-mix()` (przeglądarka zwraca kolory jako `color(srgb …)`, a on zgłasza błąd), więc kopia fotografowanego elementu dostaje klasę `nmr-pdf` ze stałymi jasnymi kolorami jak w prototypie. PDF wygląda tak samo na każdym motywie, także ciemnym.
+    - Płótno wykresu html2canvas kopiuje jako obraz, więc na czas zdjęcia wykres dostaje kolory Chart.js z prototypu, a potem wraca do kolorów motywu.
+  - **Tłumaczenia:** `npm run i18n` (make-pot → update-po → make-mo → make-json). Nowe teksty tłumaczymy w `numerologia-pl_PL.po` i uruchamiamy skrypt jeszcze raz. Nazwa pliku `.json` to skrót MD5 ścieżki `assets/js/tools/<plik>.js`, więc zmiana nazwy pliku JS wymaga odświeżenia tłumaczeń.
+- **Decyzje i odstępstwa od planu:**
+  - **Przyciski:** klasa `wp-element-button` tylko w motywach blokowych (`CLAUDE.md` zaktualizowany). W Astrze ta klasa zmieniała niebieski przycisk motywu na domyślny szary WordPressa (`#32373c`). W GeneratePress i TT1 nic nie zmieniała, a w TT5 jest konieczna.
+  - **Wspólny plik `ui.js`**, którego plan nie przewidywał: kalkulator i kwadraty potrzebują tego samego zdjęcia do PDF i tych samych przełączników.
+  - **Kolory znaczeniowe na stronie** są zmieszane w 25% z kolorem tekstu: na jasnym tle są nieco ciemniejsze niż w prototypie, na ciemnym jaśniejsze. W PDF są dokładnie jak w prototypie.
+  - **Wykres** bierze krój i kolor tekstu z motywu i ma najwyżej ok. 52em szerokości. W Astrze treść ma 1200 px, a wykres o proporcjach 2:1 był wtedy bardzo wysoki.
+  - **WP-CLI 3.0:** `make-json` nie ma już opcji `--no-purge` i domyślnie nie usuwa tekstów JS z `.po`.
+- **Różnice względem prototypu** (zgłoszone użytkownikowi):
+  - nie ma nagłówka „Kalkulator Numerologiczny” ani linku „Powrót do strony głównej”, bo tę rolę pełnią tytuł strony i menu,
+  - pole ma widoczną etykietę „Wpisz imię lub imiona” (w prototypie etykieta była pusta); użytkownik zdecydował, że zostaje,
+  - wiersz sumy w tabeli G-NPS ma po polsku podpis „Razem” zamiast angielskiego „Total” z prototypu (decyzja użytkownika; tekst źródłowy nadal „Total”),
+  - przyciski mają kolory motywu zamiast niebieskiego, fioletowego i zielonego,
+  - nagłówki tabel są wyśrodkowane (w prototypie do lewej), litery nie są pisane krojem o stałej szerokości, a oba komunikaty błędów mają tę samą grubość,
+  - przycisk „Wykres” ma `aria-expanded`, a komunikaty błędów `role="alert"`; animacja tabeli samogłosek wyłącza się przy `prefers-reduced-motion`,
+  - pole ma `autocomplete="off"` i `spellcheck="false"`, więc przeglądarka nie zapamiętuje imion,
+  - nie ma komunikatu o błędzie ładowania danych, bo dane są w stronie,
+  - poprawki 2 i 4 z `CLAUDE.md`: apostrofy i inne znaki, które nie są literami, są pomijane.
+- **Problemy i pułapki:**
+  - **Zrzuty wykresu w Chrome bez okna:** przy `captureBeyondViewport` Chrome na chwilę zmienia rozmiar widoku, Chart.js zaczyna animację zmiany rozmiaru, a zrzut łapie jej pierwszą klatkę. Wykres wygląda wtedy na „ściśnięty”, choć bitmapa płótna (`toDataURL`) jest poprawna. Rozwiązanie: ustawić wysokość widoku na całą stronę, odczekać ok. 1,5 s i dopiero zrobić zrzut.
+  - **Wariant Evening przez WP-CLI:** treść `styles/01-evening.json` wpisana do istniejącego wpisu `wp_global_styles` (ID 7, `wp-global-styles-twentytwentyfive-2`, ma termin `wp_theme`) przez `wp --user=admin eval`. Przywrócenie: treść `{"version":3,"isGlobalStylesUserThemeJSON":true}`.
+  - **Telefon (390 px):** tabela G-NPS i tabela samogłosek wychodzą poza ekran (nagłówek „GEMATRIKON” jest szeroki). Do poprawy w etapie 8.
+  - **Nagłówki wyników** mają rozmiar `h2` i `h3` z motywu. W Twenty Twenty-One są duże.
+  - **Zmiany w `CLAUDE.md` i `PLAN.md` po etapie 3** (potwierdzenie nagłówków przy apostrofie, poprawka 2) wejdą do commitu tego etapu.
 
 ---
 
@@ -333,7 +346,11 @@ wzorcami, i trzymaj się ich.
    Obliczenia bierz wyłącznie z core (square, a układ, strzały i diady z SQUARES).
    Szczegóły interfejsu prototypu są we wskazówkach w dzienniku etapu 3.
 2. Dodaj shortcode'y [numerologia_kwadrat_pitagorejski] i
-   [numerologia_kwadrat_magiczny] według wzorca kalkulatora.
+   [numerologia_kwadrat_magiczny] według wzorca kalkulatora: jedna funkcja
+   renderująca w includes/tools/squares.php z typem kwadratu, uchwyt skryptu
+   numerologia-squares (core, ui, jsPDF, html2canvas; bez Chart.js). Do PDF
+   użyj ui.capture(), a do przycisków ui.toggle() i ui.button(). Kolory komórek
+   dodaj jako zmienne CSS z wartością w bloku .nmr-pdf.
 3. Odtwórz 1:1 kolory komórek, podsumowanie, tabele strzał i diad,
    zmniejszanie czcionki przy wielu literach i PDF.
 4. Odśwież tłumaczenia (npm run i18n) i uzupełnij polskie teksty.
@@ -374,9 +391,11 @@ ustalonych wzorców.
    rok) prototyp włącza dla każdego Safari. Zapytaj użytkownika, czy je zachować,
    skoro obecne Safari obsługuje pole daty. Domyślnie zachowaj. W listach wdróż
    poprawkę 8 z CLAUDE.md (czyszczenie daty przy nieistniejącym dniu).
+   Skrypt numerologia-birth-date zależy tylko od wp-i18n, core i ui (bez bibliotek).
 2. Baza wiedzy (shortcode [numerologia_baza_wiedzy]): treść z prototype/baza_wiedzy.html
    w szablonie PHP. Teksty mają być tłumaczalne, sekcje rozwijane przez <details>,
-   a nota o prawach do tekstu musi zostać.
+   a nota o prawach do tekstu musi zostać. Bez JS: funkcja renderująca dołącza
+   tylko styl (wp_enqueue_style( 'numerologia' )).
 3. Odśwież tłumaczenia i uzupełnij polskie teksty. Długie akapity bazy wiedzy
    przenieś do .po dokładnie w brzmieniu z prototypu.
 4. Utwórz strony testowe przez WP-CLI i sprawdź je na motywach testowych.
@@ -409,7 +428,8 @@ i docs/PLAN.md, w tym dzienniki etapów 4–6.
 
 1. Dla każdego z 5 narzędzi utwórz numerologia/blocks/<narzędzie>/block.json
    (apiVersion 3, textdomain numerologia, "render": "file:./render.php").
-   render.php ma wywoływać tę samą funkcję PHP co shortcode, bez duplikowania
+   render.php ma wywoływać tę samą funkcję PHP co shortcode
+   (numerologia_render_<narzędzie>() z includes/tools/), bez duplikowania
    kodu. Bloki zarejestruj w PHP przez register_block_type.
 2. Napisz jeden prosty skrypt edytora bez kroku budowania: wp.element.createElement
    i podgląd przez wp.serverSideRender. Jeśli podgląd sprawia problemy, użyj
@@ -438,7 +458,7 @@ Zakończ zgodnie z „Zasadami wspólnymi”.
   - obsługa klawiaturą i widoczny fokus,
   - wyłączanie animacji przy `prefers-reduced-motion`,
   - kontrast,
-- zgodność z Elementorem (widżet „Shortcode”), z wtyczką cache i z ekranem telefonu,
+- zgodność z Elementorem (widżet „Shortcode”), z wtyczką cache i z ekranem telefonu (z etapu 4: na 390 px tabela G-NPS i tabela samogłosek wychodzą poza ekran),
 - kompletne polskie tłumaczenia.
 
 **Gotowe, gdy:**
@@ -517,9 +537,10 @@ naturalnym następnym krokiem.
 
 ## Otwarte pytania
 
+Obecnie brak otwartych pytań. Nowe dopisuj w tabeli:
+
 | Pytanie | Propozycja | Rozstrzygnąć przed |
 |---|---|---|
-| Co pokazywać w nagłówku przy imieniu z apostrofem? | „O'Connor”, czyli tak, jak wpisano | Etapem 4 |
 
 ## Do zbadania (później, po uzgodnieniu)
 
@@ -529,5 +550,6 @@ naturalnym następnym krokiem.
 - **Biblioteki PDF ładowane dopiero po kliknięciu „Zapisz PDF”,** czyli lżejsza strona.
 - **Ujednolicenie reguł redukcji,** tylko na prośbę użytkownika.
 - **Automatyczne sprawdzanie stylu kodu** według WordPress Coding Standards: ESLint z `@wordpress/eslint-plugin` dla JS i PHPCS z WPCS dla PHP, np. w etapie 8. Wymaga instalacji paczek, więc najpierw zgoda użytkownika.
+- **Skrypt do zrzutów ekranu w repo** (Chrome bez okna przez DevTools Protocol, bez instalowania paczek), żeby kolejne etapy i testy wyglądu nie pisały go od nowa.
 - **Publikacja** w katalogu wordpress.org albo demo w WordPress Playground.
 - **Nazwa głównej gałęzi `Python-projects`** nie pasuje do projektu. Ewentualną zmianę robimy tylko na prośbę, bo dotyczy też GitHuba.

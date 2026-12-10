@@ -7,7 +7,9 @@
   "scripts": {
     "env:start": "wp-env start",
     "env:stop": "wp-env stop",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "i18n": "npm run i18n:wp -- make-pot . languages/numerologia.pot && npm run i18n:wp -- update-po languages/numerologia.pot && npm run i18n:wp -- make-mo languages && npm run i18n:wp -- make-json languages",
+    "i18n:wp": "wp-env run cli --env-cwd=wp-content/plugins/numerologia wp i18n"
   },
   "devDependencies": {
     "@wordpress/env": "^12.3.0"

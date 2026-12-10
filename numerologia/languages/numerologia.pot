@@ -1,0 +1,170 @@
+# Copyright (C) 2026 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-10T20:44:13+00:00\n"
+"Project-Id-Version: Numerologia 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/numerologia\n"
+"X-Domain: numerologia\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: numerologia.php:3
+msgid "Numerologia"
+msgstr ""
+
+#. Description of the plugin
+#: numerologia.php:4
+msgid "Numerology tools: G-NPS calculator, Pythagorean square, magic square, birth date analysis and knowledge base."
+msgstr ""
+
+#: includes/tools/calculator.php:30
+msgid "Enter a name or names"
+msgstr ""
+
+#. translators: Example names shown in the empty input field.
+#: includes/tools/calculator.php:32
+msgid "e.g. Jan Dawid Kowalski"
+msgstr ""
+
+#: includes/tools/calculator.php:34
+msgid "Calculate"
+msgstr ""
+
+#. translators: 1: Soma value of the first letter, 2: Soma value of the last letter.
+#: assets/js/tools/calculator.js:29
+#, js-format
+msgid "Growth cycle %1$d → %2$d"
+msgstr ""
+
+#. translators: 1: Soma value of the first letter, 2: Soma value of the last letter.
+#: assets/js/tools/calculator.js:40
+#, js-format
+msgid "Decline cycle %1$d → %2$d"
+msgstr ""
+
+#. translators: 1: Soma value of the first letter, 2: Soma value of the last letter.
+#: assets/js/tools/calculator.js:50
+#, js-format
+msgid "Stagnation cycle %1$d → %2$d"
+msgstr ""
+
+#: assets/js/tools/calculator.js:122
+msgid "N/A"
+msgstr ""
+
+#: assets/js/tools/calculator.js:130
+msgid "Gematrikon"
+msgstr ""
+
+#: assets/js/tools/calculator.js:131
+msgid "Nous"
+msgstr ""
+
+#: assets/js/tools/calculator.js:132
+msgid "Psyche"
+msgstr ""
+
+#: assets/js/tools/calculator.js:133
+#: assets/js/tools/calculator.js:180
+msgid "Soma"
+msgstr ""
+
+#: assets/js/tools/calculator.js:135
+#: assets/js/tools/calculator.js:179
+msgid "Letters"
+msgstr ""
+
+#: assets/js/tools/calculator.js:151
+msgid "Total"
+msgstr ""
+
+#: assets/js/tools/calculator.js:174
+msgid "Results of the numerological analysis of vowels and consonants"
+msgstr ""
+
+#: assets/js/tools/calculator.js:178
+msgid "Category"
+msgstr ""
+
+#: assets/js/tools/calculator.js:181
+msgid "Sum"
+msgstr ""
+
+#: assets/js/tools/calculator.js:186
+msgid "Consonants"
+msgstr ""
+
+#: assets/js/tools/calculator.js:187
+msgid "Vowels"
+msgstr ""
+
+#: assets/js/tools/calculator.js:192
+msgid "None"
+msgstr ""
+
+#. translators: %s: name as typed.
+#: assets/js/tools/calculator.js:211
+#, js-format
+msgid "Chart for: %s"
+msgstr ""
+
+#: assets/js/tools/calculator.js:261
+msgid "Soma value"
+msgstr ""
+
+#: assets/js/tools/calculator.js:292
+msgid "Generating PDF…"
+msgstr ""
+
+#: assets/js/tools/calculator.js:343
+msgid "An error occurred while generating the PDF. Please try again."
+msgstr ""
+
+#. translators: %s: name as typed.
+#: assets/js/tools/calculator.js:364
+#, js-format
+msgid "G-NPS calculation table for: %s"
+msgstr ""
+
+#. translators: %s: name as typed.
+#: assets/js/tools/calculator.js:374
+#, js-format
+msgid "Vowel and consonant analysis for: %s"
+msgstr ""
+
+#: assets/js/tools/calculator.js:377
+msgid "Vowel and consonant analysis"
+msgstr ""
+
+#: assets/js/tools/calculator.js:378
+msgid "Hide vowel and consonant analysis"
+msgstr ""
+
+#: assets/js/tools/calculator.js:388
+msgid "Save PDF"
+msgstr ""
+
+#: assets/js/tools/calculator.js:397
+msgid "Chart"
+msgstr ""
+
+#: assets/js/tools/calculator.js:397
+msgid "Hide chart"
+msgstr ""
+
+#: assets/js/tools/calculator.js:437
+msgid "Please enter a name."
+msgstr ""
+
+#. translators: %d: maximum number of names.
+#: assets/js/tools/calculator.js:442
+#, js-format
+msgid "Too many names. Maximum %d."
+msgstr ""
