@@ -11,9 +11,9 @@ Obecnie to prototyp w postaci statycznych stron HTML. Powstaje z niego wtyczka W
 | `prototype/` | prototyp: strony HTML narzędzi, dane liter (`letterValues.json`) i liczb specjalnych (`specialNumbers.json`). Punkt odniesienia, nie zmieniamy go. |
 | `docs/` | plan prac i dzienniki etapów |
 | `CLAUDE.md` | cele, reguły obliczeń i decyzje projektu |
-| `numerologia/` | kod wtyczki, czyli dokładnie to, co trafi do paczki `.zip` (na razie sam nagłówek) |
+| `numerologia/` | kod wtyczki, czyli dokładnie to, co trafi do paczki `.zip` (na razie nagłówek, dane liter i rdzeń obliczeń) |
 | `package.json`, `.wp-env.json` | skrypty i konfiguracja lokalnego WordPressa |
-| `tests/` | *(powstanie)* automatyczne testy obliczeń |
+| `tests/` | automatyczne testy obliczeń, które porównują rdzeń z prototypem; uruchamiasz je poleceniem `npm test` |
 | `dist/` | *(powstanie)* gotowa paczka `.zip`, ignorowana przez git |
 
 ## Jak uruchomić prototyp

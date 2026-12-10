@@ -32,7 +32,7 @@ Strona docelowa już istnieje i działa na WordPressie.
 | `prototype/kwadrat_magiczny.html` | Kwadrat magiczny |
 | `prototype/analiza_daty_urodzenia.html` | Analiza daty urodzenia |
 | `prototype/baza_wiedzy.html` | Baza wiedzy |
-| `prototype/letterValues.json` | Wartości liter: Gematrikon, Nous, Psyche, Soma (alfabet łaciński z polskimi i kilkoma innymi znakami, grecki, cyrylica) |
+| `prototype/letterValues.json` | Wartości liter: Gematrikon, Nous, Psyche, Soma (alfabet łaciński z polskimi i kilkoma innymi znakami oraz cyrylica). Greki tu nie ma, bo zniknęła przy merge'u `ac6c22e`. Wtyczka ma ją przywróconą (poprawka 6). |
 | `prototype/specialNumbers.json` | Liczby specjalne: mistrzowskie (zielone), doskonałe (fioletowe), fatalne (czerwone) |
 
 `prototype/index.html` (strona z przyciskami do narzędzi) i logo `prototype/sth-logo.png` nie trafiają do wtyczki. Każde narzędzie będzie na osobnej podstronie, a nawigację zapewni menu strony.
@@ -80,6 +80,8 @@ Strona docelowa już istnieje i działa na WordPressie.
 
 **Wartości liter** pochodzą z `letterValues.json`. Spacje są pomijane, a każde słowo liczymy osobno.
 
+**Alfabety:** obsługujemy alfabet łaciński (z polskimi i kilkoma innymi znakami), grecki i rosyjską cyrylicę. Innych alfabetów na razie nie obsługujemy.
+
 **Normalizacja w prototypie:** rozkład NFD, usunięcie znaków łączących U+0300–U+036F oraz zamiany `ς→σ`, `Ϊ→Ι`, `Ϋ→Υ`. Polskie litery mają te same wartości co ich odpowiedniki bez znaków diakrytycznych, więc normalizacja nie zmienia ich wyniku.
 
 **Samogłoski** w analizie samogłosek i spółgłosek (wszystkie pozostałe litery to spółgłoski):
@@ -94,15 +96,20 @@ Strona docelowa już istnieje i działa na WordPressie.
 
 ## Ustalone poprawki względem prototypu
 
-1. **Й i Ё.** Normalizacja zamienia je na И i Е, przez co dostają złe wartości (Gematrikon 20 → 10 i 7 → 6). Poprawka: najpierw szukamy w `letterValues.json` oryginalnego znaku, a znormalizowanego dopiero wtedy, gdy oryginału tam nie ma. Po poprawce Й jest spółgłoską z Somą 2, a Ё samogłoską z Somą 7.
+1. **Й i Ё.** Normalizacja zamienia je na И i Е, przez co dostają złe wartości (Gematrikon 20 → 10 i 7 → 6). Poprawka: jeśli oryginalny znak ma w `letterValues.json` inne wartości niż znormalizowany, liczymy oryginał. Dotyczy to tylko Й, й, Ё i ё, a pozostałe litery (np. polskie) liczymy i pokazujemy w analizie samogłosek tak jak prototyp. Po poprawce Й jest spółgłoską z Somą 2, a Ё samogłoską z Somą 7.
 2. **Apostrof.** Przy liczeniu pomijamy każdą odmianę apostrofu: ' ’ ʼ ´ oraz grawis (U+0060). „O'Connor” liczymy jak „OConnor”. W tabeli nie ma wtedy wiersza „N/A”, a na wykresie punktu 0. Nagłówek pokazuje imię tak, jak je wpisano. Ten ostatni punkt to propozycja, która czeka na potwierdzenie.
 3. **Identyfikatory elementów.** Nie budujemy ich z wpisanego tekstu, bo właśnie przez to apostrof zawiesza dziś kwadraty. Dane użytkownika wstawiamy przez `textContent`, nigdy przez `innerHTML`.
+4. **Znaki, które nie są literami** (myślnik, kropka, cyfry itp.), pomijamy tak jak apostrof. „Anna-Maria” liczymy jak „AnnaMaria”, czyli jako jedno słowo. Litery spoza obsługiwanych alfabetów (np. Ї, Ø) nadal dają w tabeli wiersz „N/A” i punkt 0 na wykresie.
+5. **Zapis znaków.** Przed obliczeniami ujednolicamy tekst do postaci Unicode NFC. Dzięki temu tekst wklejony jako „litera + osobny znak diakrytyczny” liczy się i wyświetla tak samo jak wpisany z klawiatury.
+6. **Greka w danych.** `numerologia/data/letterValues.json` to dane prototypu bez zmian oraz 59 greckich znaków z commita `cdd38c2` (24 litery wielkie i małe, ς oraz archaiczne Ϛ Ϝ Ϙ Ϟ Ϡ), które zniknęły przy merge'u `ac6c22e`.
+7. **ß w analizie samogłosek.** Prototyp zamieniał tekst na wielkie litery, a „ß” dawało wtedy „SS”, więc w analizie liczyło się dwa razy, a w tabeli raz. Teraz w analizie jest jedną spółgłoską (wartości ma takie same jak S). Przykład „Strauß”: Soma spółgłosek 13 zamiast 14.
+8. **Listy dzień/miesiąc/rok w analizie daty.** Gdy wybrany dzień nie istnieje w miesiącu (np. 31 lutego), prototyp pokazywał błąd, ale liczył poprzednio wybraną datę. Teraz przy tym błędzie data jest czyszczona, więc „Analizuj” pokazuje komunikat o braku daty. Do wdrożenia w etapie 6.
 
 ## Założenia techniczne wtyczki
 
 - **Miejsce w repo:** kod wtyczki trafi do folderu `numerologia/` (to dokładnie to, co pójdzie do paczki `.zip`), testy do `tests/`, a prototyp leży w `prototype/`. Prototyp uruchamia się przez lokalny serwer (instrukcja w `README.md`). Pracujemy na gałęzi `wp-plugin`. Pełna docelowa struktura jest w `docs/PLAN.md`. Slug i text domain: `numerologia`.
 - **Osadzanie:** każde narzędzie jest dostępne jako blok edytora i jako shortcode (roboczo `[numerologia_kalkulator]`). Oba korzystają z tego samego kodu renderującego w PHP.
-- **Obliczenia:** w przeglądarce, w jednym module JS bez odwołań do DOM, oddzielonym od warstwy interfejsu. Do modułu są testy automatyczne, które porównują wyniki z prototypem na imionach polskich, greckich i rosyjskich oraz na datach.
+- **Obliczenia:** w przeglądarce, w jednym module JS bez odwołań do DOM, oddzielonym od warstwy interfejsu: `numerologia/assets/js/core/numerology-core.js` (w przeglądarce `window.Numerologia.core`, w Node przez `require`). Do modułu są testy automatyczne (`npm test`), które porównują wyniki z prototypem na imionach polskich, greckich i rosyjskich oraz na datach. Wzorzec, czyli funkcje skopiowane z prototypu, leży w `tests/reference/prototype.js`.
 - **Kilka egzemplarzy na jednej stronie** musi działać, więc kod nie może używać globalnych ID.
 - **Wygląd przejmowany z motywu:**
   - bez Tailwinda i Google Fonts,

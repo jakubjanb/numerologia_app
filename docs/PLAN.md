@@ -3,7 +3,7 @@
 > To jest plan żywy. Po każdym etapie agent uzupełnia dziennik i w razie potrzeby poprawia opisy oraz prompty kolejnych etapów.
 > Cele, reguły obliczeń i decyzje są w [CLAUDE.md](../CLAUDE.md). Ten plik opisuje, **jak i w jakiej kolejności** to zrobić.
 
-Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 2)
+Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 3)
 
 ## Jak korzystać z planu
 
@@ -81,7 +81,7 @@ Dlaczego tak:
 | 0 | Decyzje | — | ✅ 2026-12-10 |
 | 1 | Porządek w repo | low | ✅ 2026-12-10 |
 | 2 | Lokalny WordPress | medium | ✅ 2026-12-10 |
-| 3 | Rdzeń obliczeń i testy | high | ⬜ |
+| 3 | Rdzeń obliczeń i testy | high | ✅ 2026-12-10 |
 | 4 | Szkielet wtyczki i kalkulator G-NPS | high | ⬜ |
 | 5 | Kwadrat pitagorejski i magiczny | medium | ⬜ |
 | 6 | Analiza daty urodzenia i baza wiedzy | medium | ⬜ |
@@ -189,42 +189,55 @@ Szczegóły są w `CLAUDE.md`.
   - strzały i diady obu kwadratów,
 - jedyne różnice względem wzorca to ustalone poprawki, a każda jest opisana w teście.
 
-**Prompt dla agenta:**
-```
-Wykonaj Etap 3 („Rdzeń obliczeń i testy”) z docs/PLAN.md. Najpierw przeczytaj
-CLAUDE.md (zwłaszcza „Reguły obliczeń” i „Ustalone poprawki”) i docs/PLAN.md.
-Jeśli pytanie o myślnik w „Otwartych pytaniach” jest wciąż otwarte, zadaj je
-użytkownikowi na początku, bo wpływa na rdzeń.
+**Dziennik (2026-12-10):**
+- **Decyzje użytkownika na starcie** (wpisane do `CLAUDE.md` jako poprawki 4–6):
+  - **Greka przywrócona.** W `prototype/letterValues.json` nie ma żadnej greckiej litery: 59 znaków zniknęło przy rozwiązywaniu konfliktu w merge'u `ac6c22e` (18.12.2025), więc prototyp liczy greckie imiona jako same N/A. `numerologia/data/letterValues.json` to dane prototypu bez zmian i grecka sekcja z `cdd38c2` (identyczna jak w `de19f66`), bez kluczy `_comment`.
+  - **Nie-litery pomijane jak apostrof** (myślnik, kropka, cyfry itp.). Litery spoza obsługiwanych alfabetów (łaciński, grecki, rosyjska cyrylica) nadal dają N/A.
+  - **NFC przed obliczeniami.** Prototyp przy tekście „litera + znak łączący” wyświetlał przesunięte litery.
+- **Rdzeń** `numerologia/assets/js/core/numerology-core.js` udostępnia:
+  - `parseWords`,
+  - `gnpsTable`, `vowelAnalysis`, `somaChart`,
+  - `square` i `SQUARES`,
+  - `analyzeDate`, `validateDate`, `daysInMonth`,
+  - reguły `reduceStopAtSpecial` (A), `reduceStopAtMaster` (B) i `reduceToDigit` (C),
+  - pomocnicze `lookupLetter`, `letterRows`, `normalize`, `specialCategory`, `sumDigits`, `FIELDS`, `MAX_WORDS`.
 
-Cel: jeden plik numerologia/assets/js/core/numerology-core.js z czystymi funkcjami
-(bez DOM), które dają te same wyniki co prototyp, poza ustalonymi poprawkami.
+  Formaty wyników opisują komentarze w pliku. Komentarze w kodzie wtyczki są po angielsku (jak teksty źródłowe), a w testach po polsku, bo wynik `npm test` czyta użytkownik.
+- **Poprawka Й/Ё** działa tak: jeśli oryginalny znak ma inne wartości niż znormalizowany, liczymy oryginał. Wartości są te same co przy opisie „najpierw oryginał”. Dosłowne „najpierw oryginał” zmieniłoby jednak analizę samogłosek: Ä, Ö i Ü stałyby się spółgłoskami, a zamiast „o” pokazywałoby się „ó”. Test sprawdza, że zmiana dotyczy tylko Й, й, Ё i ё. Opis w `CLAUDE.md` doprecyzowano.
+- **Dane:** `specialNumbers.json` ma pole `category` (`master`, `perfect`, `fatal`) zamiast klas Tailwinda.
+- **Wzorzec** `tests/reference/prototype.js`: miejsca wyodrębnione z DOM mają komentarz „ZMIANA:”. Skrypt potwierdził, że fragmenty kopiowane bez zmian są dosłownie takie jak w prototypie.
+- **Testy** (`tests/core.test.js`, 183 testy, wszystkie przechodzą) obejmują:
+  - 87 imion porównanych ze wzorcem we wszystkich narzędziach: 26 polskich, 22 greckie (z akcentami, także politoniczne), 21 rosyjskich i 18 mieszanych lub z innymi literami,
+  - każdy znak danych jako osobne słowo,
+  - 30 dat,
+  - reguły A, B i C dla liczb 0–20000,
+  - osobny blok „Różnica względem prototypu” dla każdej poprawki.
 
-1. Przeczytaj logikę w prototype/*.html i spisz funkcje, których potrzebują narzędzia:
-   - wartości liter słowa (G-NPS), sumy i redukcje A, B, C,
-   - samogłoski i spółgłoski,
-   - dane do wykresu Somy i opis cyklu,
-   - rozkład liter w obu kwadratach, pełne linie, strzały, diady i podsumowanie,
-   - analizę daty i cykle życia.
-2. Format pliku: zwykły skrypt, nie moduł ES. Udostępnia funkcje jako
-   window.Numerologia.core w przeglądarce i przez module.exports w Node. Dzięki
-   temu WordPress załaduje go zwykłym wp_enqueue_script, a testy przez require.
-3. Funkcje dostają dane liter i liczb specjalnych jako argumenty, a nie wczytują plików.
-4. Skopiuj prototype/letterValues.json do numerologia/data/. Do tego samego folderu skopiuj
-   specialNumbers.json ze zmianą: zamiast pola "colorClass" pole "category"
-   o wartościach master, perfect i fatal (kolory: zielony, fioletowy, czerwony).
-5. Do tests/reference/prototype.js skopiuj bez zmian funkcje obliczeniowe prototypu.
-   Jeśli rachunek jest spleciony z DOM, wyodrębnij go minimalnie i opisz, co zmieniłeś.
-6. Napisz tests/core.test.js na wbudowanym runnerze Node (node --test, bez bibliotek):
-   - porównanie rdzenia ze wzorcem na kilkudziesięciu imionach (polskie, greckie
-     z akcentami, rosyjskie, mieszane) i na datach,
-   - osobne testy poprawek: Й, Ё oraz apostrofy ' ’ ʼ ´ i grawis,
-   - przykłady reguł A, B i C z CLAUDE.md.
-Jeśli trafisz na zachowanie prototypu, które wygląda na błąd, a nie ma go wśród
-ustalonych poprawek, nie poprawiaj go. Dopisz je do „Otwartych pytań” i zapytaj
-użytkownika. Zakończ zgodnie z „Zasadami wspólnymi”.
-```
-
-**Dziennik:** —
+  Testy sprawdzono, psując celowo rdzeń na 10 sposobów. Wykryły 9 zepsuć. Dziesiąte, czyli usunięcie grawisu z listy apostrofów, niczego nie zmienia, bo grawis i tak nie jest literą. Z całej listy apostrofów tylko ʼ jest w Unicode literą, a jego usunięcie testy wykrywają.
+- **Pułapka narzędzia:** Write zamienia sekwencje `\uXXXX` w zapisywanym tekście na dosłowne znaki. Po zapisie przywrócono je skryptem. W kolejnych etapach po zapisie pliku z `\u` sprawdzaj go `grep`.
+- **Dwa zachowania prototypu wyglądały na błąd.** Użytkownik zdecydował je poprawić (`CLAUDE.md`, poprawki 7 i 8):
+  - ß w analizie samogłosek liczone jako jedna spółgłoska zamiast „SS”: wdrożone w rdzeniu, z 4 testami (razem 183 testy),
+  - czyszczenie daty przy nieistniejącym dniu w listach dla Safari: do wdrożenia w etapie 6, bo to zachowanie interfejsu.
+- **Inne obserwacje bez wpływu na wyniki:**
+  - `lifePath` w analizie daty jest liczona, ale nigdzie niepokazywana i zawsze równa liczbie daty (test to potwierdza), więc rdzeń jej nie liczy,
+  - sprawdzanie daty z przyszłości jest w prototypie wykomentowane, więc takie daty przechodzą; zostawione.
+- **Wskazówki dla etapów 4–6:**
+  - `gnpsTable`: `values: null` oznacza wiersz „N/A”. W prototypie nagłówek kolumny liter to „Litery” (w `CLAUDE.md` „Litera”), a wiersz sumy ma podpis „Total”.
+  - `vowelAnalysis` zwraca wielkie litery, a prototyp pokazuje je małymi. Gdy brak liter, pokazuje „Brak” i sumę 0.
+  - `somaChart` zwraca `cycle: null` dla słowa bez liter (np. „123”). Interfejs nie pokazuje wtedy opisu cyklu.
+  - Komunikaty błędów różnią się między narzędziami:
+    - kalkulator: „Proszę wpisać imię.” i „Zbyt wiele imion. Maksymalnie 5.”,
+    - kwadrat pitagorejski: „Proszę wpisać tekst.” i „Zbyt wiele słów. Maksymalnie 5.”,
+    - kwadrat magiczny: „Proszę wpisać tekst.” i „Można przetworzyć maksymalnie 5 słów.”
+  - Kwadraty:
+    - tekst komórki to litery rozdzielone „, ”,
+    - czcionka zależy od długości tego tekstu: powyżej 25 znaków 0.65rem (pitagorejski) lub 0.7rem (magiczny), powyżej 18 – 0.8rem, powyżej 12 – 0.9rem, powyżej 6 – 1rem, w pozostałych przypadkach 1.1rem,
+    - strzały w tabeli: „1 2 3” w pitagorejskim i „816” w magicznym,
+    - tło wiersza podsumowania zależy od liczby liter (6 i więcej ma ten sam kolor).
+  - Data:
+    - w środku trójkąta jest `total.steps[0]` i `total.final`,
+    - komunikaty: „Proszę wybrać datę urodzenia.”, „Wprowadzona data jest nieprawidłowa.” i „Wybrany miesiąc ma tylko N dni.”.
+  - Nazwy plików PDF: `numerologia_{słowo}.pdf`, `kwadrat_{słowo}.pdf` i `kwadrat_magiczny_{słowo}.pdf`.
 
 ---
 
@@ -252,8 +265,8 @@ użytkownika. Zakończ zgodnie z „Zasadami wspólnymi”.
 ```
 Wykonaj Etap 4 („Szkielet wtyczki i kalkulator G-NPS”) z docs/PLAN.md. Najpierw
 przeczytaj CLAUDE.md (zwłaszcza „Założenia techniczne”) i docs/PLAN.md, w tym
-dziennik etapu 3. Jeśli pytanie o nagłówek przy apostrofie jest wciąż otwarte,
-zadaj je użytkownikowi na początku.
+dziennik etapu 3 ze wskazówkami do rdzenia. Jeśli pytanie o nagłówek przy
+apostrofie jest wciąż otwarte, zadaj je użytkownikowi na początku.
 
 Ten etap ustala wzorce, które powtórzą kolejne narzędzia, więc trzymaj je proste.
 1. PHP (numerologia.php i includes/):
@@ -269,7 +282,8 @@ Ten etap ustala wzorce, które powtórzą kolejne narzędzia, więc trzymaj je p
    currentColor, color-mix, wp-element-button, prefiks nmr- i :where().
    Bez Tailwinda.
 4. JS (assets/js/tools/calculator.js): interfejs 1:1 z
-   prototype/kalkulator_numerologiczny.html, obliczenia wyłącznie z core.
+   prototype/kalkulator_numerologiczny.html, obliczenia wyłącznie z core
+   (parseWords, gnpsTable, vowelAnalysis, somaChart).
    Każdy egzemplarz działa tylko w swoim kontenerze, bez globalnych ID, a dane
    użytkownika wstawia przez textContent.
 5. Tłumaczenia:
@@ -304,7 +318,7 @@ mają korzystać etapy 5–7.
 
 **Gotowe, gdy:**
 - oba kwadraty działają 1:1 z prototypem: układy, kolory komórek, podsumowanie (tylko pitagorejski), strzały i diady oraz PDF,
-- „O'Connor” i inne znaki z otwartych pytań nie psują kwadratów,
+- „O'Connor”, „Anna-Maria” i inne znaki, które nie są literami, nie psują kwadratów,
 - działają dwa egzemplarze na jednej stronie, polskie teksty i motywy testowe.
 
 **Prompt dla agenta:**
@@ -316,14 +330,15 @@ wzorcami, i trzymaj się ich.
 1. Napisz numerologia/assets/js/tools/squares.js: jeden kod dla obu kwadratów
    i dwie konfiguracje (układ komórek, strzały, diady, czy jest podsumowanie)
    zgodne z prototype/kwadrat_pitagorejski.html i prototype/kwadrat_magiczny.html.
-   Obliczenia bierz wyłącznie z core.
+   Obliczenia bierz wyłącznie z core (square, a układ, strzały i diady z SQUARES).
+   Szczegóły interfejsu prototypu są we wskazówkach w dzienniku etapu 3.
 2. Dodaj shortcode'y [numerologia_kwadrat_pitagorejski] i
    [numerologia_kwadrat_magiczny] według wzorca kalkulatora.
 3. Odtwórz 1:1 kolory komórek, podsumowanie, tabele strzał i diad,
    zmniejszanie czcionki przy wielu literach i PDF.
 4. Odśwież tłumaczenia (npm run i18n) i uzupełnij polskie teksty.
 5. Przez WP-CLI utwórz strony testowe (po dwa shortcode'y na stronę) i sprawdź je
-   na motywach testowych, także z imieniem „O'Connor”.
+   na motywach testowych, także z imionami „O'Connor” i „Anna-Maria”.
 Zakończ zgodnie z „Zasadami wspólnymi”.
 ```
 
@@ -342,7 +357,7 @@ Zakończ zgodnie z „Zasadami wspólnymi”.
 - shortcode'y `[numerologia_data_urodzenia]` i `[numerologia_baza_wiedzy]`.
 
 **Gotowe, gdy:**
-- analiza daty działa 1:1 z prototypem: wykres, kroki redukcji, środek trójkąta, cykle życia i walidacja,
+- analiza daty działa 1:1 z prototypem: wykres, kroki redukcji, środek trójkąta, cykle życia i walidacja (z poprawką 8 dla list dzień/miesiąc/rok),
 - baza wiedzy ma tę samą treść i sekcje co prototyp, razem z notą o prawach,
 - polskie teksty, motywy testowe i dwa egzemplarze na stronie działają poprawnie.
 
@@ -355,9 +370,10 @@ ustalonych wzorców.
 1. Analiza daty (assets/js/tools/birth-date.js i shortcode [numerologia_data_urodzenia]):
    odtwórz 1:1 prototype/analiza_daty_urodzenia.html, czyli pole daty, walidację,
    trójkąt SVG z animacją rysowania, kroki redukcji i cykle życia. Obliczenia bierz
-   z core. Zapasowe listy (dzień, miesiąc, rok) prototyp włącza dla każdego Safari.
-   Zapytaj użytkownika, czy je zachować, skoro obecne Safari obsługuje pole daty.
-   Domyślnie zachowaj.
+   z core (analyzeDate, validateDate, daysInMonth). Zapasowe listy (dzień, miesiąc,
+   rok) prototyp włącza dla każdego Safari. Zapytaj użytkownika, czy je zachować,
+   skoro obecne Safari obsługuje pole daty. Domyślnie zachowaj. W listach wdróż
+   poprawkę 8 z CLAUDE.md (czyszczenie daty przy nieistniejącym dniu).
 2. Baza wiedzy (shortcode [numerologia_baza_wiedzy]): treść z prototype/baza_wiedzy.html
    w szablonie PHP. Teksty mają być tłumaczalne, sekcje rozwijane przez <details>,
    a nota o prawach do tekstu musi zostać.
@@ -503,7 +519,6 @@ naturalnym następnym krokiem.
 
 | Pytanie | Propozycja | Rozstrzygnąć przed |
 |---|---|---|
-| Czy myślnik i inne znaki, które nie są literami, pomijać tak jak apostrof? | Tak: „Anna-Maria” liczymy jak „AnnaMaria”, jedno słowo | Etapem 3 |
 | Co pokazywać w nagłówku przy imieniu z apostrofem? | „O'Connor”, czyli tak, jak wpisano | Etapem 4 |
 
 ## Do zbadania (później, po uzgodnieniu)
@@ -513,5 +528,6 @@ naturalnym następnym krokiem.
 - **Opcje bloków,** np. domyślnie rozwinięty wykres albo inny limit słów.
 - **Biblioteki PDF ładowane dopiero po kliknięciu „Zapisz PDF”,** czyli lżejsza strona.
 - **Ujednolicenie reguł redukcji,** tylko na prośbę użytkownika.
+- **Automatyczne sprawdzanie stylu kodu** według WordPress Coding Standards: ESLint z `@wordpress/eslint-plugin` dla JS i PHPCS z WPCS dla PHP, np. w etapie 8. Wymaga instalacji paczek, więc najpierw zgoda użytkownika.
 - **Publikacja** w katalogu wordpress.org albo demo w WordPress Playground.
 - **Nazwa głównej gałęzi `Python-projects`** nie pasuje do projektu. Ewentualną zmianę robimy tylko na prośbę, bo dotyczy też GitHuba.
