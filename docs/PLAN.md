@@ -3,7 +3,7 @@
 > To jest plan żywy. Po każdym etapie agent uzupełnia dziennik i w razie potrzeby poprawia opisy oraz prompty kolejnych etapów.
 > Cele, reguły obliczeń i decyzje są w [CLAUDE.md](../CLAUDE.md). Ten plik opisuje, **jak i w jakiej kolejności** to zrobić.
 
-Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 4)
+Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 5)
 
 ## Jak korzystać z planu
 
@@ -84,7 +84,7 @@ Dlaczego tak:
 | 2 | Lokalny WordPress | medium | ✅ 2026-12-10 |
 | 3 | Rdzeń obliczeń i testy | high | ✅ 2026-12-10 |
 | 4 | Szkielet wtyczki i kalkulator G-NPS | high | ✅ 2026-12-10 |
-| 5 | Kwadrat pitagorejski i magiczny | medium | ⬜ |
+| 5 | Kwadrat pitagorejski i magiczny | medium | ✅ 2026-12-10 |
 | 6 | Analiza daty urodzenia i baza wiedzy | medium | ⬜ |
 | 7 | Bloki edytora | medium | ⬜ |
 | 8 | Kontrola jakości | medium | ⬜ |
@@ -334,32 +334,40 @@ Szczegóły są w `CLAUDE.md`.
 - „O'Connor”, „Anna-Maria” i inne znaki, które nie są literami, nie psują kwadratów,
 - działają dwa egzemplarze na jednej stronie, polskie teksty i motywy testowe.
 
-**Prompt dla agenta:**
-```
-Wykonaj Etap 5 („Kwadrat pitagorejski i magiczny”) z docs/PLAN.md. Najpierw
-przeczytaj CLAUDE.md i docs/PLAN.md, zwłaszcza dziennik etapu 4 z ustalonymi
-wzorcami, i trzymaj się ich.
+**Dziennik (2026-12-10):**
+- **Zrobione:**
+  - `includes/tools/squares.php`: `numerologia_render_square( $type )` (typ `pythagorean` lub `magic`, inny zamieniany na `pythagorean`) i dwie krótkie funkcje dla shortcode'ów: `numerologia_render_pythagorean_square()` i `numerologia_render_magic_square()`. Formularz ma `data-type`, na podstawie którego JS wybiera ustawienia,
+  - shortcode'y `[numerologia_kwadrat_pitagorejski]` i `[numerologia_kwadrat_magiczny]`, uchwyt `numerologia-squares` (wp-i18n, core, ui, jsPDF, html2canvas; bez Chart.js),
+  - `assets/js/tools/squares.js`: jeden kod i obiekt `TYPES` z różnicami (podsumowanie, separator cyfr „1 2 3” / „816”, najmniejsza czcionka 0.65 / 0.7, nazwa pliku PDF, komunikat o zbyt wielu słowach, tytuł PDF). Układ, strzały i diady biorą się z `core.SQUARES`, a litery i stan komórek z `core.square()`,
+  - style kwadratów w `numerologia.css`, polskie tłumaczenia (21 nowych tekstów),
+  - strony testowe „Kwadrat pitagorejski” (ID 15, http://localhost:8888/kwadrat-pitagorejski/) i „Kwadrat magiczny” (ID 16, http://localhost:8888/kwadrat-magiczny/), każda z dwoma shortcode'ami w blokach „Shortcode”.
+- **Sprawdzone** w Chrome bez okna (DevTools Protocol, jak w etapie 4):
+  - **Porównanie z prototypem:** ten sam tekst wpisany w prototyp i we wtyczkę, 25 słów na kwadrat (polskie, rosyjskie, z ß i Ü, długie, z jedną literą wiele razy). Zgadzają się: kolejność komórek, litery, stan komórki (pusta, z literami, w pełnej linii), rozmiar czcionki, wiersze i kolory podsumowania oraz tabele strzał i diad. Różnią się tylko słowa z Ё, które dzięki poprawce 1 trafia do komórki 7 zamiast 6.
+  - **Zachowanie (38 sprawdzeń na obu stronach):** polskie teksty, Enter, oba komunikaty błędów, O'Connor, O’Neil, Anna-Maria (nagłówek jak wpisano, bez apostrofu i myślnika w komórkach), Ølga (Ø pominięte), brak id z tekstu użytkownika i brak powtórzonych id, `aria-expanded`, przenoszenie przycisku PDF pod sekcje i z powrotem, dwa niezależne egzemplarze, mniejsza czcionka w zatłoczonej komórce.
+  - **Motywy:** Twenty Twenty-Five, wariant Evening, Twenty Twenty-One, Astra i GeneratePress; na każdym zrzuty obu stron i PDF-y. W konsoli i w `debug.log` nie ma błędów. Po teście przywrócono Twenty Twenty-Five z domyślnym stylem.
+  - **PDF:** nazwy `kwadrat_{słowo}.pdf` i `kwadrat_magiczny_{słowo}.pdf`. Pitagorejski przy otwartym podsumowaniu i analizie ma 2 strony (analiza na drugiej, z własnym tytułem), jak prototyp. Kolory są jak w prototypie na każdym motywie, także ciemnym.
+  - **Telefon (390 px):** siatka mieści się na ekranie, ale nagłówek z bardzo długim słowem wychodzi poza ekran (dopisane do etapu 8).
+  - `npm test`: 183 testy przechodzą.
+- **Decyzje:**
+  - **Tła na stronie:** te same przezroczystości co w prototypie, ale z zieleni `#16a34a` (podstawa `--nmr-green`) zamiast jasnej `rgb(152 251 152)`. Jasna zieleń przy 45–80% daje na ciemnym motywie jasne tło pod jasnym tekstem: kontrast cyfr w podsumowaniu spadał do 1,7:1. Z ciemniejszą zielenią wynosi co najmniej ok. 4:1 na ciemnym i 7:1 na jasnym motywie. Czerwone tła są jak w prototypie, bo działają na obu. W PDF wszystkie kolory są dokładnie z prototypu, także jaśniejsza zieleń kwadratu magicznego (`rgb(134 239 172)`). Użytkownik zaakceptował ciemniejszą zieleń (2026-12-10).
+  - **Zmienne kolorów teł** mają postać „r, g, b” (`--nmr-fill-green`, `--nmr-fill-ok`, `--nmr-fill-red`), a reguły używają `rgba(var(…), alfa)` z przezroczystościami prototypu. Przeglądarka zwraca wtedy zwykłe `rgba()`, które html2canvas rozumie, więc blok `.nmr-pdf` podmienia tylko trzy wartości zamiast kilkunastu kolorów. Kwadrat magiczny ma własne wartości w `.nmr-squares[data-type="magic"] .nmr-pdf`.
+  - **Strony PDF** buduje JS poza ekranem (`.nmr-pdf-page`, 800 px, czcionka 16 px, jak w prototypie) wewnątrz narzędzia, żeby dostały jego style, i fotografuje je `ui.capture()`. Ręczne przesunięcia cyfr i liter z prototypu nie były potrzebne: PDF wygląda tak samo bez nich.
+  - **Odstęp nad siatką** jest na `div` siatki, bo Twenty Twenty-One zeruje dolny margines nagłówka (wzorzec z etapu 4).
+  - **Etykieta pola** „Wpisz tekst” jest widoczna w obu kwadratach, jak w kalkulatorze. Kwadrat magiczny w prototypie miał ją tylko dla czytników ekranu, a pitagorejski nie miał wcale.
+  - **„Generowanie...”** na przycisku PDF jak w prototypie kwadratów (kalkulator ma „Generowanie PDF...”), więc to osobny tekst `Generating…`.
+  - **Komunikat kwadratu magicznego** korzysta z form liczby mnogiej (`_n()`): „Można przetworzyć maksymalnie 5 słów.” będzie poprawny także przy innym limicie.
+- **Różnice względem prototypu** (zgłoszone użytkownikowi):
+  - brak nagłówka „Kwadrat Pitagorejski” / „Kwadrat Magiczny” i linku powrotu (tak jak w kalkulatorze), przyciski w kolorach motywu,
+  - ciemniejsza zieleń teł na stronie (opis wyżej); cyfry komórek, ramki i kolory ✓/✗ wynikają na stronie z koloru tekstu motywu,
+  - siatka ma 18,75em, czyli 300 px przy czcionce 16 px, więc rośnie z czcionką motywu (np. 375 px w TT1), a na wąskim ekranie się zmniejsza,
+  - nagłówki „Strzały” i „Diady” mają styl `h3` motywu (np. w TT5 nie są pogrubione); tabele mają krój motywu, a TT1 rozciąga je na szerokość treści (jego reguła `table { width: 100%; min-width: 240px }` wygrywa z `:where()`), także w PDF,
+  - w PDF ramki komórek obu kwadratów mają ten sam szary (`#d1d5db`, w prototypie `#cbd5e0` i `#e5e7eb`), a tekst w tabelach PDF jest wyśrodkowany w pionie (w prototypie html2canvas przesuwał go w dół),
+  - przyciski sekcji mają `aria-expanded`, a komunikaty `role="alert"`; pole ma `autocomplete="off"` i `spellcheck="false"`,
+  - poprawki 1, 2 i 4 z `CLAUDE.md`. W prototypie apostrof w słowie wieszał kwadrat (błąd selektora z id budowanym z tekstu), a tu działa.
+- **Problemy i pułapki:**
+  - Chrome bez okna przy pobieraniu pliku tworzy też w folderze pobierania plik `downloads.html`. To artefakt narzędzia, nie wtyczki.
+  - Skrypt zrzutów (DevTools Protocol) trzeba było napisać od nowa; wciąż w „Do zbadania”.
 
-1. Napisz numerologia/assets/js/tools/squares.js: jeden kod dla obu kwadratów
-   i dwie konfiguracje (układ komórek, strzały, diady, czy jest podsumowanie)
-   zgodne z prototype/kwadrat_pitagorejski.html i prototype/kwadrat_magiczny.html.
-   Obliczenia bierz wyłącznie z core (square, a układ, strzały i diady z SQUARES).
-   Szczegóły interfejsu prototypu są we wskazówkach w dzienniku etapu 3.
-2. Dodaj shortcode'y [numerologia_kwadrat_pitagorejski] i
-   [numerologia_kwadrat_magiczny] według wzorca kalkulatora: jedna funkcja
-   renderująca w includes/tools/squares.php z typem kwadratu, uchwyt skryptu
-   numerologia-squares (core, ui, jsPDF, html2canvas; bez Chart.js). Do PDF
-   użyj ui.capture(), a do przycisków ui.toggle() i ui.button(). Kolory komórek
-   dodaj jako zmienne CSS z wartością w bloku .nmr-pdf.
-3. Odtwórz 1:1 kolory komórek, podsumowanie, tabele strzał i diad,
-   zmniejszanie czcionki przy wielu literach i PDF.
-4. Odśwież tłumaczenia (npm run i18n) i uzupełnij polskie teksty.
-5. Przez WP-CLI utwórz strony testowe (po dwa shortcode'y na stronę) i sprawdź je
-   na motywach testowych, także z imionami „O'Connor” i „Anna-Maria”.
-Zakończ zgodnie z „Zasadami wspólnymi”.
-```
-
-**Dziennik:** —
 
 ---
 
@@ -429,8 +437,9 @@ i docs/PLAN.md, w tym dzienniki etapów 4–6.
 1. Dla każdego z 5 narzędzi utwórz numerologia/blocks/<narzędzie>/block.json
    (apiVersion 3, textdomain numerologia, "render": "file:./render.php").
    render.php ma wywoływać tę samą funkcję PHP co shortcode
-   (numerologia_render_<narzędzie>() z includes/tools/), bez duplikowania
-   kodu. Bloki zarejestruj w PHP przez register_block_type.
+   (numerologia_render_<narzędzie>() z includes/tools/, dla kwadratów
+   numerologia_render_pythagorean_square() i numerologia_render_magic_square()),
+   bez duplikowania kodu. Bloki zarejestruj w PHP przez register_block_type.
 2. Napisz jeden prosty skrypt edytora bez kroku budowania: wp.element.createElement
    i podgląd przez wp.serverSideRender. Jeśli podgląd sprawia problemy, użyj
    wp.components.Placeholder z nazwą narzędzia i opisz to w dzienniku.
@@ -458,7 +467,8 @@ Zakończ zgodnie z „Zasadami wspólnymi”.
   - obsługa klawiaturą i widoczny fokus,
   - wyłączanie animacji przy `prefers-reduced-motion`,
   - kontrast,
-- zgodność z Elementorem (widżet „Shortcode”), z wtyczką cache i z ekranem telefonu (z etapu 4: na 390 px tabela G-NPS i tabela samogłosek wychodzą poza ekran),
+- zgodność z Elementorem (widżet „Shortcode”), z wtyczką cache i z ekranem telefonu (z etapu 4: na 390 px tabela G-NPS i tabela samogłosek wychodzą poza ekran; z etapu 5: nagłówek z bardzo długim słowem, np. „Kwadrat dla: "Konstantynopolitańczykówna"”, też wychodzi poza ekran, w kalkulatorze zapewne tak samo),
+- z etapu 5: pusta komórka nagłówka w tabelach strzał i diad (jak w prototypie), siatka kwadratu z samych `div` (czytnik czyta „3, l, c, 6…”), kontrast ✓/✗ na tłach (ok. 3,6–4,4:1) i szarych cyfr komórek,
 - kompletne polskie tłumaczenia.
 
 **Gotowe, gdy:**

@@ -16,5 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function numerologia_register_shortcodes() {
 	add_shortcode( 'numerologia_kalkulator', 'numerologia_render_calculator' );
+	add_shortcode( 'numerologia_kwadrat_pitagorejski', 'numerologia_render_pythagorean_square' );
+	add_shortcode( 'numerologia_kwadrat_magiczny', 'numerologia_render_magic_square' );
 }
 add_action( 'init', 'numerologia_register_shortcodes' );

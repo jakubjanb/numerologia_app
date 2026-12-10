@@ -118,7 +118,7 @@ Strona docelowa już istnieje i działa na WordPressie.
   - przyciski z klasą `wp-element-button` w motywach blokowych; w klasycznych zwykły `button`, bo tam ta klasa zastępuje kolory motywu domyślnym szarym WordPressa (np. w Astrze). Klasę wybiera PHP (`numerologia_button_class()`), a JS ją kopiuje,
   - klasy z prefiksem `nmr-` i niska specyficzność selektorów (`:where()`).
 
-  Kolory znaczeniowe (zielony, czerwony, fioletowy) zostają, zmieszane w 25% z kolorem tekstu, żeby były czytelne także na ciemnym tle. PDF ma zawsze jasne, stałe kolory jak w prototypie, niezależnie od motywu.
+  Kolory znaczeniowe (zielony, czerwony, fioletowy) zostają, zmieszane w 25% z kolorem tekstu, żeby były czytelne także na ciemnym tle. Zielone tła kwadratów mają na stronie przezroczystości z prototypu, ale z ciemniejszej zieleni (`#16a34a`), z tego samego powodu. PDF ma zawsze jasne, stałe kolory jak w prototypie, niezależnie od motywu.
 - **Biblioteki:** Chart.js, jsPDF i html2canvas jak w prototypie, ale dołączone do wtyczki zamiast ładowane z CDN. Ładujemy je tylko tam, gdzie są potrzebne.
 - **Dane:** `letterValues.json` i `specialNumbers.json` leżą w folderze wtyczki i trafiają do skryptu z PHP, bez `fetch`. W `specialNumbers.json` zamiast klas Tailwinda są kategorie `master`, `perfect` i `fatal`.
 - **Tłumaczenia:** teksty źródłowe po angielsku, przez funkcje tłumaczeń WordPressa (`__()` w PHP, `wp.i18n` w JS), oraz polskie tłumaczenie `pl_PL` w `numerologia/languages/`. Pliki `.pot`, `.mo` i `.json` odświeża `npm run i18n`.

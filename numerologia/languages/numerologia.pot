@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T20:44:13+00:00\n"
+"POT-Creation-Date: 2026-12-10T20:55:50+00:00\n"
 "Project-Id-Version: Numerologia 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/numerologia\n"
 "X-Domain: numerologia\n"
@@ -35,6 +35,24 @@ msgstr ""
 
 #: includes/tools/calculator.php:34
 msgid "Calculate"
+msgstr ""
+
+#: includes/tools/squares.php:36
+msgid "Enter text"
+msgstr ""
+
+#. translators: Example name shown in the empty input field of the magic square.
+#: includes/tools/squares.php:39
+msgid "e.g. Anna Nowak"
+msgstr ""
+
+#. translators: Example name shown in the empty input field of the Pythagorean square.
+#: includes/tools/squares.php:42
+msgid "e.g. Jan Kowalski"
+msgstr ""
+
+#: includes/tools/squares.php:45
+msgid "Generate squares"
 msgstr ""
 
 #. translators: 1: Soma value of the first letter, 2: Soma value of the last letter.
@@ -78,6 +96,7 @@ msgstr ""
 
 #: assets/js/tools/calculator.js:135
 #: assets/js/tools/calculator.js:179
+#: assets/js/tools/squares.js:131
 msgid "Letters"
 msgstr ""
 
@@ -94,6 +113,7 @@ msgid "Category"
 msgstr ""
 
 #: assets/js/tools/calculator.js:181
+#: assets/js/tools/squares.js:132
 msgid "Sum"
 msgstr ""
 
@@ -124,6 +144,7 @@ msgid "Generating PDF…"
 msgstr ""
 
 #: assets/js/tools/calculator.js:343
+#: assets/js/tools/squares.js:252
 msgid "An error occurred while generating the PDF. Please try again."
 msgstr ""
 
@@ -148,6 +169,7 @@ msgid "Hide vowel and consonant analysis"
 msgstr ""
 
 #: assets/js/tools/calculator.js:388
+#: assets/js/tools/squares.js:282
 msgid "Save PDF"
 msgstr ""
 
@@ -167,4 +189,87 @@ msgstr ""
 #: assets/js/tools/calculator.js:442
 #, js-format
 msgid "Too many names. Maximum %d."
+msgstr ""
+
+#. translators: %d: maximum number of words.
+#: assets/js/tools/squares.js:37
+#, js-format
+msgid "Too many words. Maximum %d."
+msgstr ""
+
+#. translators: %s: word as typed.
+#: assets/js/tools/squares.js:43
+#, js-format
+msgid "Pythagorean square for: \"%s\""
+msgstr ""
+
+#. translators: %d: maximum number of words.
+#: assets/js/tools/squares.js:56
+#, js-format
+msgid "You can process at most %d word."
+msgid_plural "You can process at most %d words."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: word as typed.
+#: assets/js/tools/squares.js:62
+#, js-format
+msgid "Magic square for: \"%s\""
+msgstr ""
+
+#: assets/js/tools/squares.js:130
+msgid "Number"
+msgstr ""
+
+#: assets/js/tools/squares.js:157
+msgid "Arrows"
+msgstr ""
+
+#: assets/js/tools/squares.js:157
+msgid "Arrow"
+msgstr ""
+
+#: assets/js/tools/squares.js:158
+msgid "Dyads"
+msgstr ""
+
+#: assets/js/tools/squares.js:158
+msgid "Dyad"
+msgstr ""
+
+#: assets/js/tools/squares.js:200
+msgid "Generating…"
+msgstr ""
+
+#: assets/js/tools/squares.js:221
+#: assets/js/tools/squares.js:305
+msgid "Summary"
+msgstr ""
+
+#. translators: %s: word as typed.
+#: assets/js/tools/squares.js:232
+#, js-format
+msgid "Arrows and dyads analysis for: \"%s\""
+msgstr ""
+
+#. translators: %s: word as typed.
+#: assets/js/tools/squares.js:276
+#, js-format
+msgid "Square for: \"%s\""
+msgstr ""
+
+#: assets/js/tools/squares.js:306
+msgid "Hide summary"
+msgstr ""
+
+#: assets/js/tools/squares.js:310
+msgid "Arrows and dyads analysis"
+msgstr ""
+
+#: assets/js/tools/squares.js:311
+msgid "Hide analysis"
+msgstr ""
+
+#: assets/js/tools/squares.js:341
+msgid "Please enter text."
 msgstr ""

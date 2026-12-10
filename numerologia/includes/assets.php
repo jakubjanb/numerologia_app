@@ -43,6 +43,15 @@ function numerologia_register_assets() {
 	);
 	wp_set_script_translations( 'numerologia-calculator', 'numerologia', NUMEROLOGIA_DIR . 'languages' );
 
+	wp_register_script(
+		'numerologia-squares',
+		$url . 'js/tools/squares.js',
+		array( 'wp-i18n', 'numerologia-core', 'numerologia-ui', 'numerologia-jspdf', 'numerologia-html2canvas' ),
+		NUMEROLOGIA_VERSION,
+		$args
+	);
+	wp_set_script_translations( 'numerologia-squares', 'numerologia', NUMEROLOGIA_DIR . 'languages' );
+
 	wp_register_style( 'numerologia', $url . 'css/numerologia.css', array(), NUMEROLOGIA_VERSION );
 }
 add_action( 'init', 'numerologia_register_assets' );
