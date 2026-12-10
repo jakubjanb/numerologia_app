@@ -1,0 +1,551 @@
+# Plan: wtyczka WordPress „Numerologia”
+
+> To jest plan żywy. Po każdym etapie agent uzupełnia dziennik i w razie potrzeby poprawia opisy oraz prompty kolejnych etapów.
+> Cele, reguły obliczeń i decyzje są w [CLAUDE.md](../CLAUDE.md). Ten plik opisuje, **jak i w jakiej kolejności** to zrobić.
+
+Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 1)
+
+## Jak korzystać z planu
+
+1. Każdy etap uruchamiaj w nowej rozmowie Claude Code otwartej w folderze projektu. Wiedza przechodzi między rozmowami przez `CLAUDE.md` i ten plik.
+2. Ustaw effort modelu (Opus 5.5) podany przy etapie i wklej prompt etapu.
+3. Na końcu etapu agent:
+   - pokazuje Ci, jak samemu sprawdzić wynik,
+   - uzupełnia dziennik i aktualizuje plan,
+   - po Twojej zgodzie robi commit.
+4. Kolejny etap zaczynaj dopiero wtedy, gdy poprzedni ma status ✅.
+
+**Effort:**
+- `low`: prace mechaniczne,
+- `medium`: typowa implementacja,
+- `high`: fundament albo logika, od której zależy poprawność wyników.
+
+## Zasady wspólne dla każdego etapu
+
+Agent na każdym etapie:
+- na starcie czyta `CLAUDE.md` i ten plik: status, dzienniki poprzednich etapów, „Otwarte pytania”, „Do zbadania”;
+- pracuje na gałęzi `wp-plugin`;
+- wybiera najprostsze rozwiązanie, które spełnia cel etapu, i nie dodaje niczego spoza zakresu;
+- nie zmienia plików w `prototype/`, bo to punkt odniesienia;
+- pyta o zgodę przed instalacją oprogramowania i przed commitem;
+- pisze do użytkownika po polsku, prosto i zwięźle.
+
+Na koniec etapu agent:
+1. Sprawdza punkty „Gotowe, gdy”.
+2. Mówi użytkownikowi w 2–3 krokach, jak samemu zobaczyć wynik.
+3. Uzupełnia „Dziennik” etapu: co zrobiono, podjęte decyzje, odstępstwa od planu i problemy.
+4. Zmienia status w tabeli „Status” i datę „Ostatnia aktualizacja”.
+5. Przegląda kolejne etapy i poprawia ich opisy lub prompty, jeśli coś się zmieniło. Nowe pomysły dopisuje do „Do zbadania”, a nowe pytania do „Otwartych pytań”.
+6. Aktualizuje `CLAUDE.md`, jeśli zmieniły się decyzje albo struktura repo.
+7. Proponuje jeden commit na etap i robi go po zgodzie użytkownika.
+
+## Docelowa struktura repo
+
+```
+numerologia_app/
+├── CLAUDE.md               cele, reguły, decyzje (czyta każdy agent)
+├── README.md               co gdzie jest i jak to uruchomić
+├── .gitignore              node_modules/, dist/, .idea/, .DS_Store, .wp-env.override.json
+├── package.json            skrypty: testy, lokalny WordPress, tłumaczenia, paczka .zip
+├── .wp-env.json            konfiguracja lokalnego WordPressa
+├── docs/
+│   └── PLAN.md             ten plik
+├── prototype/              dotychczasowa aplikacja HTML, bez zmian
+├── numerologia/            wtyczka: dokładnie to, co trafi do .zip
+│   ├── numerologia.php     plik główny (nagłówek wtyczki, start)
+│   ├── readme.txt          opis wtyczki w formacie WordPressa
+│   ├── includes/           PHP: skrypty, shortcode'y, renderowanie narzędzi
+│   ├── blocks/             po jednym folderze na narzędzie (block.json, render.php)
+│   ├── assets/
+│   │   ├── js/core/        obliczenia, bez dostępu do strony (DOM)
+│   │   ├── js/tools/       interfejs poszczególnych narzędzi
+│   │   ├── css/            wspólne style
+│   │   └── vendor/         Chart.js, jsPDF, html2canvas z licencjami
+│   ├── data/               letterValues.json, specialNumbers.json
+│   └── languages/          tłumaczenia (.pot, pl_PL)
+├── tests/                  testy obliczeń (nie trafiają do .zip)
+└── dist/                   zbudowana paczka .zip (ignorowana przez git)
+```
+
+Dlaczego tak:
+- **Nazwa folderu.** Folder `numerologia/` nazywa się tak samo jak wtyczka, więc lokalny WordPress i paczka `.zip` używają go bez przeróbek.
+- **Czysta paczka.** Wszystko, co nie jest wtyczką (prototyp, testy, dokumentacja, konfiguracja), leży poza tym folderem, więc do paczki nie trafia nic zbędnego.
+- **Bez budowania.** Nie ma kroku budowania ani bundlera: WordPress ładuje zwykłe pliki JS i CSS. Node.js służy tylko do testów i lokalnego WordPressa.
+- **Foldery na bieżąco.** Foldery tworzymy dopiero wtedy, gdy są potrzebne.
+
+## Status
+
+| Etap | Nazwa | Effort | Status |
+|---|---|---|---|
+| 0 | Decyzje | — | ✅ 2026-12-10 |
+| 1 | Porządek w repo | low | ✅ 2026-12-10 |
+| 2 | Lokalny WordPress | medium | ⬜ |
+| 3 | Rdzeń obliczeń i testy | high | ⬜ |
+| 4 | Szkielet wtyczki i kalkulator G-NPS | high | ⬜ |
+| 5 | Kwadrat pitagorejski i magiczny | medium | ⬜ |
+| 6 | Analiza daty urodzenia i baza wiedzy | medium | ⬜ |
+| 7 | Bloki edytora | medium | ⬜ |
+| 8 | Kontrola jakości | medium | ⬜ |
+| 9 | Paczka i wdrożenie | low | ⬜ |
+
+Legenda: ⬜ do zrobienia · 🔄 w toku · ✅ zrobione
+
+---
+
+## Etap 0: Decyzje ✅
+
+**Dziennik (2026-12-10):** Ustalono:
+- cel i zakres: wierne odtworzenie prototypu, a warstwa edukacyjna później,
+- poprawki: Й/Ё, apostrof, identyfikatory elementów,
+- tłumaczenia od początku,
+- nazwę „Numerologia”.
+
+Szczegóły są w `CLAUDE.md`.
+
+---
+
+## Etap 1: Porządek w repo
+
+**Effort:** low
+**Cel:** uporządkowana struktura katalogów, zanim powstanie kod wtyczki.
+
+**Zakres:**
+- gałąź `wp-plugin` utworzona z `Python-projects`,
+- aplikacja przeniesiona do `prototype/` przez `git mv`, co zachowuje historię plików,
+- `.gitignore` i `.idea/` usunięte z repo (pliki zostają na dysku),
+- nowy, krótki `README.md`,
+- ścieżki w `CLAUDE.md` zaktualizowane.
+
+**Gotowe, gdy:**
+- w katalogu głównym są tylko `CLAUDE.md`, `README.md`, `.gitignore`, `docs/` i `prototype/`,
+- prototyp działa z nowego miejsca: każde z 5 narzędzi wczytuje dane i liczy,
+- `git status` nie pokazuje plików z `.idea/`.
+
+**Prompt dla agenta:**
+```
+Wykonaj Etap 1 („Porządek w repo”) z docs/PLAN.md. Najpierw przeczytaj CLAUDE.md
+i docs/PLAN.md, zwłaszcza „Zasady wspólne” i „Docelową strukturę repo”.
+
+1. Utwórz gałąź wp-plugin z Python-projects. Niezacommitowane CLAUDE.md i
+   docs/PLAN.md mają przejść na nową gałąź.
+2. Przenieś przez `git mv` do prototype/: wszystkie pliki *.html, oba pliki .json
+   i sth-logo.png. SGH.jpeg nie jest używany w żadnym narzędziu, więc zapytaj
+   użytkownika, czy go usunąć, czy też przenieść.
+3. Dodaj .gitignore (node_modules/, dist/, .idea/, .DS_Store, .wp-env.override.json)
+   i usuń .idea/ z repo poleceniem `git rm -r --cached .idea` (pliki zostają na dysku).
+4. Uruchom w tle `python3 -m http.server 8000` w prototype/ i poproś użytkownika,
+   żeby w przeglądarce sprawdził wszystkie narzędzia. Na koniec zatrzymaj serwer.
+5. Napisz krótki README.md po polsku: czym jest projekt, co jest w którym folderze
+   (także w tych, które dopiero powstaną) i jak uruchomić prototyp. Prototyp wymaga
+   lokalnego serwera, bo wczytuje pliki JSON.
+6. Zaktualizuj w CLAUDE.md ścieżki plików prototypu na prototype/...
+Nie zmieniaj zawartości plików prototypu. Zakończ zgodnie z „Zasadami wspólnymi”.
+```
+
+**Dziennik (2026-12-10):**
+- Utworzono gałąź `wp-plugin` z `Python-projects`. Niezacommitowane `CLAUDE.md` i `docs/` przeszły na nią.
+- Przez `git mv` przeniesiono do `prototype/` wszystkie pliki HTML, oba pliki JSON i `sth-logo.png`. Git rozpoznaje je jako zmiany nazwy w 100%, więc zawartość jest bez zmian, a historia zachowana.
+- `SGH.jpeg` usunięto z repo na prośbę użytkownika (nie był nigdzie używany; zostaje w historii gita).
+- Dodano `.gitignore`, a `.idea/` usunięto z repo (`git rm -r --cached`). Pliki zostały na dysku.
+- Stary angielski `README.md` zastąpiono krótkim polskim: opis projektu, foldery (także przyszłe) i uruchomienie prototypu.
+- W `CLAUDE.md` zaktualizowano ścieżki na `prototype/...` i wzmiankę o dawnym README w „Źródle prawdy”.
+- Prototyp uruchomiono przez `python3 -m http.server 8000` w `prototype/`. Wszystkie pliki odpowiadały kodem 200, a użytkownik potwierdził w przeglądarce, że 5 narzędzi wczytuje dane i liczy. Serwer zatrzymano.
+- Odstępstw od planu nie było.
+
+---
+
+## Etap 2: Lokalny WordPress
+
+**Effort:** medium
+**Cel:** WordPress działający na komputerze użytkownika, z podpiętą (na razie pustą) wtyczką i motywami testowymi.
+
+**Zakres:**
+- Node.js LTS zainstalowany przez Homebrew, po zgodzie użytkownika,
+- `package.json` ze skryptami do włączania i wyłączania środowiska,
+- `.wp-env.json` z wtyczką, motywami testowymi i trybem debugowania,
+- WordPress w języku polskim,
+- minimalny plik `numerologia/numerologia.php`.
+
+**Gotowe, gdy:**
+- pod `http://localhost:8888` działa WordPress po polsku, a panel otwiera się po zalogowaniu (`admin` / `password`),
+- wtyczka „Numerologia” jest na liście i włączona,
+- dostępne są motywy Twenty Twenty-Five, Twenty Twenty-One, Astra, GeneratePress i jedna ciemna opcja,
+- README opisuje, jak włączyć i wyłączyć środowisko.
+
+**Prompt dla agenta:**
+```
+Wykonaj Etap 2 („Lokalny WordPress”) z docs/PLAN.md. Najpierw przeczytaj CLAUDE.md
+i docs/PLAN.md.
+
+1. Sprawdź, czy jest Node.js i czy działa Docker. Jeśli Docker Desktop nie jest
+   uruchomiony, poproś użytkownika o jego włączenie. Jeśli brakuje Node.js, zapytaj
+   o zgodę i zainstaluj wersję LTS przez Homebrew.
+2. Utwórz package.json (private: true) z @wordpress/env jako devDependency
+   i skryptami "env:start", "env:stop" oraz "test": "node --test tests/"
+   (testy powstaną w etapie 3).
+3. Utwórz .wp-env.json:
+   - plugins: ["./numerologia"],
+   - themes: Twenty Twenty-One, Astra i GeneratePress jako paczki .zip
+     z downloads.wordpress.org (Twenty Twenty-Five jest wbudowany w WordPressa),
+   - config: WP_DEBUG i WP_DEBUG_LOG ustawione na true.
+4. Utwórz numerologia/numerologia.php z samym nagłówkiem wtyczki (Plugin Name:
+   Numerologia, Text Domain: numerologia, Requires at least: 6.5, Requires PHP: 7.4,
+   License: GPL-2.0-or-later) i zabezpieczeniem przed bezpośrednim wywołaniem pliku.
+5. Uruchom środowisko. Przez WP-CLI (`npx wp-env run cli wp ...`) włącz wtyczkę
+   i zainstaluj oraz aktywuj język polski.
+6. Do testów na ciemnym tle znajdź ciemny wariant stylu w Twenty Twenty-Five.
+   Jeśli takiego nie ma, dodaj popularny ciemny motyw z katalogu wordpress.org.
+   Swój wybór zapisz w dzienniku.
+7. Dopisz do README sekcję „Lokalny WordPress”: jak włączyć i wyłączyć środowisko,
+   adres i dane logowania.
+Zakończ zgodnie z „Zasadami wspólnymi”.
+```
+
+**Dziennik:** —
+
+---
+
+## Etap 3: Rdzeń obliczeń i testy
+
+**Effort:** high
+**Cel:** wszystkie obliczenia w jednym pliku JS, z testami, które dowodzą zgodności z prototypem, razem z ustalonymi poprawkami.
+
+**Zakres:**
+- `numerologia/assets/js/core/numerology-core.js` z czystymi funkcjami, bez dostępu do strony,
+- `numerologia/data/` z danymi liter i liczb specjalnych,
+- `tests/reference/prototype.js`: obliczenia skopiowane z prototypu, które służą jako wzorzec,
+- `tests/core.test.js`: porównanie nowego rdzenia z wzorcem.
+
+**Gotowe, gdy:**
+- `npm test` przechodzi,
+- testy obejmują:
+  - imiona polskie, greckie (z akcentami) i rosyjskie,
+  - Й i Ё,
+  - wszystkie odmiany apostrofu,
+  - przykłady reguł A/B/C z `CLAUDE.md`,
+  - daty,
+  - strzały i diady obu kwadratów,
+- jedyne różnice względem wzorca to ustalone poprawki, a każda jest opisana w teście.
+
+**Prompt dla agenta:**
+```
+Wykonaj Etap 3 („Rdzeń obliczeń i testy”) z docs/PLAN.md. Najpierw przeczytaj
+CLAUDE.md (zwłaszcza „Reguły obliczeń” i „Ustalone poprawki”) i docs/PLAN.md.
+Jeśli pytanie o myślnik w „Otwartych pytaniach” jest wciąż otwarte, zadaj je
+użytkownikowi na początku, bo wpływa na rdzeń.
+
+Cel: jeden plik numerologia/assets/js/core/numerology-core.js z czystymi funkcjami
+(bez DOM), które dają te same wyniki co prototyp, poza ustalonymi poprawkami.
+
+1. Przeczytaj logikę w prototype/*.html i spisz funkcje, których potrzebują narzędzia:
+   - wartości liter słowa (G-NPS), sumy i redukcje A, B, C,
+   - samogłoski i spółgłoski,
+   - dane do wykresu Somy i opis cyklu,
+   - rozkład liter w obu kwadratach, pełne linie, strzały, diady i podsumowanie,
+   - analizę daty i cykle życia.
+2. Format pliku: zwykły skrypt, nie moduł ES. Udostępnia funkcje jako
+   window.Numerologia.core w przeglądarce i przez module.exports w Node. Dzięki
+   temu WordPress załaduje go zwykłym wp_enqueue_script, a testy przez require.
+3. Funkcje dostają dane liter i liczb specjalnych jako argumenty, a nie wczytują plików.
+4. Skopiuj prototype/letterValues.json do numerologia/data/. Do tego samego folderu skopiuj
+   specialNumbers.json ze zmianą: zamiast pola "colorClass" pole "category"
+   o wartościach master, perfect i fatal (kolory: zielony, fioletowy, czerwony).
+5. Do tests/reference/prototype.js skopiuj bez zmian funkcje obliczeniowe prototypu.
+   Jeśli rachunek jest spleciony z DOM, wyodrębnij go minimalnie i opisz, co zmieniłeś.
+6. Napisz tests/core.test.js na wbudowanym runnerze Node (node --test, bez bibliotek):
+   - porównanie rdzenia ze wzorcem na kilkudziesięciu imionach (polskie, greckie
+     z akcentami, rosyjskie, mieszane) i na datach,
+   - osobne testy poprawek: Й, Ё oraz apostrofy ' ’ ʼ ´ i grawis,
+   - przykłady reguł A, B i C z CLAUDE.md.
+Jeśli trafisz na zachowanie prototypu, które wygląda na błąd, a nie ma go wśród
+ustalonych poprawek, nie poprawiaj go. Dopisz je do „Otwartych pytań” i zapytaj
+użytkownika. Zakończ zgodnie z „Zasadami wspólnymi”.
+```
+
+**Dziennik:** —
+
+---
+
+## Etap 4: Szkielet wtyczki i kalkulator G-NPS
+
+**Effort:** high
+**Cel:** pierwsze narzędzie działa na lokalnym WordPressie przez shortcode, wygląda jak część motywu i mówi po polsku. Etap ustala wzorce (ładowanie skryptów, dane, tłumaczenia, style), które powtórzą kolejne narzędzia.
+
+**Zakres:**
+- `numerologia.php` i `includes/`: rejestracja zasobów, dane przekazywane z PHP, shortcode `[numerologia_kalkulator]`,
+- formularz renderowany przez PHP, a JS dodaje do niego działanie i wyniki (dzięki temu blok w etapie 7 pokaże podgląd),
+- `assets/css/numerologia.css`: wspólne style przejmujące wygląd motywu,
+- `assets/js/tools/calculator.js`: interfejs 1:1 z prototypem,
+- `assets/vendor/`: Chart.js, jsPDF i html2canvas,
+- tłumaczenia: teksty po angielsku, pliki pl_PL i skrypt `npm run i18n`.
+
+**Gotowe, gdy:**
+- na stronie testowej kalkulator działa jak w prototypie: tabela, redukcje, kolory, analiza samogłosek, wykres z opisem cyklu i PDF,
+- na polskiej stronie wszystkie teksty są po polsku,
+- kalkulator wygląda poprawnie na Twenty Twenty-Five, Twenty Twenty-One, Astrze i w ciemnej opcji,
+- dwa kalkulatory na jednej stronie działają niezależnie,
+- w konsoli przeglądarki i w `debug.log` nie ma błędów.
+
+**Prompt dla agenta:**
+```
+Wykonaj Etap 4 („Szkielet wtyczki i kalkulator G-NPS”) z docs/PLAN.md. Najpierw
+przeczytaj CLAUDE.md (zwłaszcza „Założenia techniczne”) i docs/PLAN.md, w tym
+dziennik etapu 3. Jeśli pytanie o nagłówek przy apostrofie jest wciąż otwarte,
+zadaj je użytkownikowi na początku.
+
+Ten etap ustala wzorce, które powtórzą kolejne narzędzia, więc trzymaj je proste.
+1. PHP (numerologia.php i includes/):
+   - zarejestruj core, CSS, biblioteki i skrypt kalkulatora,
+   - dane z numerologia/data/ przekaż przez wp_add_inline_script,
+   - shortcode [numerologia_kalkulator] wypisuje formularz (etykieta, pole,
+     przycisk) i dopiero wtedy dołącza zasoby (enqueue),
+   - funkcje mają prefiks numerologia_, a wyjście jest escapowane.
+2. Biblioteki: pobierz do numerologia/assets/vendor/ Chart.js (aktualna 4.x),
+   jsPDF 2.5.1 i html2canvas 1.4.1, w wersjach .min i z plikami licencji.
+   Wersje zapisz w vendor/README.md. Ładuj je zwykłym enqueue ze strategią defer.
+3. CSS (assets/css/numerologia.css): zasady z CLAUDE.md, czyli inherit,
+   currentColor, color-mix, wp-element-button, prefiks nmr- i :where().
+   Bez Tailwinda.
+4. JS (assets/js/tools/calculator.js): interfejs 1:1 z
+   prototype/kalkulator_numerologiczny.html, obliczenia wyłącznie z core.
+   Każdy egzemplarz działa tylko w swoim kontenerze, bez globalnych ID, a dane
+   użytkownika wstawia przez textContent.
+5. Tłumaczenia:
+   - teksty źródłowe po angielsku: __() w PHP, wp.i18n w JS,
+     wp_set_script_translations,
+   - skrypt `npm run i18n` przez WP-CLI w wp-env tworzy .pot i odświeża
+     pliki pl_PL (.po, .mo, .json),
+   - polskie teksty mają brzmieć tak jak w prototypie.
+6. Przez WP-CLI utwórz stronę testową „Kalkulator” z dwoma shortcode'ami.
+7. Sprawdź stronę na motywach testowych, przełączając je przez WP-CLI. Jeśli możesz,
+   zrób zrzuty ekranu. Jeśli nie, poproś użytkownika o obejrzenie strony i napisz,
+   na co ma zwrócić uwagę.
+Zakończ zgodnie z „Zasadami wspólnymi”. W dzienniku opisz ustalone wzorce, z których
+mają korzystać etapy 5–7.
+```
+
+**Dziennik:** —
+
+---
+
+## Etap 5: Kwadrat pitagorejski i magiczny
+
+**Effort:** medium
+**Cel:** oba kwadraty jako shortcode'y, zbudowane według wzorców z etapu 4.
+
+**Zakres:**
+- jeden wspólny plik `assets/js/tools/squares.js` z dwiema konfiguracjami (układ, strzały, diady, czy jest podsumowanie), bo kwadraty różnią się tylko tym,
+- shortcode'y `[numerologia_kwadrat_pitagorejski]` i `[numerologia_kwadrat_magiczny]`,
+- uzupełnione tłumaczenia.
+
+**Gotowe, gdy:**
+- oba kwadraty działają 1:1 z prototypem: układy, kolory komórek, podsumowanie (tylko pitagorejski), strzały i diady oraz PDF,
+- „O'Connor” i inne znaki z otwartych pytań nie psują kwadratów,
+- działają dwa egzemplarze na jednej stronie, polskie teksty i motywy testowe.
+
+**Prompt dla agenta:**
+```
+Wykonaj Etap 5 („Kwadrat pitagorejski i magiczny”) z docs/PLAN.md. Najpierw
+przeczytaj CLAUDE.md i docs/PLAN.md, zwłaszcza dziennik etapu 4 z ustalonymi
+wzorcami, i trzymaj się ich.
+
+1. Napisz numerologia/assets/js/tools/squares.js: jeden kod dla obu kwadratów
+   i dwie konfiguracje (układ komórek, strzały, diady, czy jest podsumowanie)
+   zgodne z prototype/kwadrat_pitagorejski.html i prototype/kwadrat_magiczny.html.
+   Obliczenia bierz wyłącznie z core.
+2. Dodaj shortcode'y [numerologia_kwadrat_pitagorejski] i
+   [numerologia_kwadrat_magiczny] według wzorca kalkulatora.
+3. Odtwórz 1:1 kolory komórek, podsumowanie, tabele strzał i diad,
+   zmniejszanie czcionki przy wielu literach i PDF.
+4. Odśwież tłumaczenia (npm run i18n) i uzupełnij polskie teksty.
+5. Przez WP-CLI utwórz strony testowe (po dwa shortcode'y na stronę) i sprawdź je
+   na motywach testowych, także z imieniem „O'Connor”.
+Zakończ zgodnie z „Zasadami wspólnymi”.
+```
+
+**Dziennik:** —
+
+---
+
+## Etap 6: Analiza daty urodzenia i baza wiedzy
+
+**Effort:** medium
+**Cel:** dwa ostatnie narzędzia jako shortcode'y.
+
+**Zakres:**
+- `assets/js/tools/birth-date.js`: pole daty z zapasowymi listami, trójkąt SVG z animacją, cykle życia,
+- baza wiedzy jako shortcode, którego treść renderuje PHP w szablonie z tłumaczalnymi tekstami i rozwijanymi sekcjami (`<details>`),
+- shortcode'y `[numerologia_data_urodzenia]` i `[numerologia_baza_wiedzy]`.
+
+**Gotowe, gdy:**
+- analiza daty działa 1:1 z prototypem: wykres, kroki redukcji, środek trójkąta, cykle życia i walidacja,
+- baza wiedzy ma tę samą treść i sekcje co prototyp, razem z notą o prawach,
+- polskie teksty, motywy testowe i dwa egzemplarze na stronie działają poprawnie.
+
+**Prompt dla agenta:**
+```
+Wykonaj Etap 6 („Analiza daty urodzenia i baza wiedzy”) z docs/PLAN.md. Najpierw
+przeczytaj CLAUDE.md i docs/PLAN.md, w tym dzienniki etapów 4–5, i trzymaj się
+ustalonych wzorców.
+
+1. Analiza daty (assets/js/tools/birth-date.js i shortcode [numerologia_data_urodzenia]):
+   odtwórz 1:1 prototype/analiza_daty_urodzenia.html, czyli pole daty, walidację,
+   trójkąt SVG z animacją rysowania, kroki redukcji i cykle życia. Obliczenia bierz
+   z core. Zapasowe listy (dzień, miesiąc, rok) prototyp włącza dla każdego Safari.
+   Zapytaj użytkownika, czy je zachować, skoro obecne Safari obsługuje pole daty.
+   Domyślnie zachowaj.
+2. Baza wiedzy (shortcode [numerologia_baza_wiedzy]): treść z prototype/baza_wiedzy.html
+   w szablonie PHP. Teksty mają być tłumaczalne, sekcje rozwijane przez <details>,
+   a nota o prawach do tekstu musi zostać.
+3. Odśwież tłumaczenia i uzupełnij polskie teksty. Długie akapity bazy wiedzy
+   przenieś do .po dokładnie w brzmieniu z prototypu.
+4. Utwórz strony testowe przez WP-CLI i sprawdź je na motywach testowych.
+Zakończ zgodnie z „Zasadami wspólnymi”.
+```
+
+**Dziennik:** —
+
+---
+
+## Etap 7: Bloki edytora
+
+**Effort:** medium
+**Cel:** każde narzędzie da się wstawić jako blok w edytorze WordPressa, a nie tylko shortcode'em.
+
+**Zakres:**
+- `blocks/<narzędzie>/block.json` i `render.php`, który wywołuje ten sam kod co shortcode,
+- skrypt edytora bez kroku budowania (`wp.element.createElement`) z podglądem przez ServerSideRender,
+- przetłumaczone nazwy i opisy bloków.
+
+**Gotowe, gdy:**
+- w wyszukiwarce bloków po wpisaniu „Numerologia” pojawia się 5 bloków z polskimi nazwami,
+- edytor pokazuje podgląd, a na stronie narzędzia działają tak samo jak przez shortcode,
+- bloki działają na motywie blokowym (Twenty Twenty-Five) i klasycznym (Twenty Twenty-One).
+
+**Prompt dla agenta:**
+```
+Wykonaj Etap 7 („Bloki edytora”) z docs/PLAN.md. Najpierw przeczytaj CLAUDE.md
+i docs/PLAN.md, w tym dzienniki etapów 4–6.
+
+1. Dla każdego z 5 narzędzi utwórz numerologia/blocks/<narzędzie>/block.json
+   (apiVersion 3, textdomain numerologia, "render": "file:./render.php").
+   render.php ma wywoływać tę samą funkcję PHP co shortcode, bez duplikowania
+   kodu. Bloki zarejestruj w PHP przez register_block_type.
+2. Napisz jeden prosty skrypt edytora bez kroku budowania: wp.element.createElement
+   i podgląd przez wp.serverSideRender. Jeśli podgląd sprawia problemy, użyj
+   wp.components.Placeholder z nazwą narzędzia i opisz to w dzienniku.
+   Bez opcji w panelu bocznym, bo w tym etapie odtwarzamy prototyp 1:1.
+3. Odśwież tłumaczenia, w tym nazwy i opisy z block.json.
+4. Przez WP-CLI utwórz stronę z pięcioma blokami. Sprawdź edytor i stronę
+   na Twenty Twenty-Five oraz Twenty Twenty-One.
+Zakończ zgodnie z „Zasadami wspólnymi”.
+```
+
+**Dziennik:** —
+
+---
+
+## Etap 8: Kontrola jakości
+
+**Effort:** medium
+**Cel:** wtyczka spełnia standardy WordPressa, jest dostępna dla osób z niepełnosprawnościami i działa w typowych konfiguracjach stron.
+
+**Zakres:**
+- Plugin Check (oficjalne narzędzie do sprawdzania wtyczek) i poprawa zgłoszeń,
+- dostępność:
+  - etykiety pól,
+  - ogłaszanie wyników czytnikom ekranu,
+  - obsługa klawiaturą i widoczny fokus,
+  - wyłączanie animacji przy `prefers-reduced-motion`,
+  - kontrast,
+- zgodność z Elementorem (widżet „Shortcode”), z wtyczką cache i z ekranem telefonu,
+- kompletne polskie tłumaczenia.
+
+**Gotowe, gdy:**
+- Plugin Check nie zgłasza błędów,
+- lista kontrolna dostępności jest odhaczona na 4 motywach,
+- narzędzia działają w Elementorze, z włączonym cache i na wąskim ekranie,
+- na polskiej stronie nie ma angielskich tekstów.
+
+**Prompt dla agenta:**
+```
+Wykonaj Etap 8 („Kontrola jakości”) z docs/PLAN.md. Najpierw przeczytaj CLAUDE.md
+i docs/PLAN.md.
+
+1. Zainstaluj w wp-env wtyczkę Plugin Check, uruchom ją dla wtyczki numerologia
+   (WP-CLI: wp plugin check numerologia) i popraw wszystkie błędy. Ostrzeżenia
+   popraw, jeśli to proste, a pozostałe opisz w dzienniku.
+2. Dostępność: przejdź po każdym narzędziu listę z „Zakresu” etapu 8 i popraw braki.
+   Są to usprawnienia niewidoczne dla funkcji, więc nie zmieniaj działania narzędzi.
+   Jeśli nie masz przeglądarki, poproś użytkownika o audyt Lighthouse (zakładka
+   Accessibility w Chrome) i popraw to, co zgłosi.
+3. Zainstaluj w wp-env Elementor i jedną popularną wtyczkę cache. Sprawdź narzędzia
+   w widżecie „Shortcode” i przy włączonym cache.
+4. Sprawdź polskie tłumaczenia: na polskiej stronie nie może być angielskich tekstów.
+5. Po sprawdzeniu usuń z wp-env Elementor i wtyczkę cache, chyba że użytkownik
+   zdecyduje inaczej.
+Zakończ zgodnie z „Zasadami wspólnymi”.
+```
+
+**Dziennik:** —
+
+---
+
+## Etap 9: Paczka i wdrożenie
+
+**Effort:** low
+**Cel:** gotowa paczka `.zip` zainstalowana na stronie użytkownika, najpierw na kopii testowej.
+
+**Zakres:**
+- skrypt `npm run zip`, który tworzy `dist/numerologia.zip` z folderu `numerologia/`,
+- test instalacji paczki na czystym WordPressie,
+- uzupełniony `readme.txt` (opis i lista zmian) oraz numer wersji 1.0.0,
+- instrukcja instalacji dla użytkownika,
+- scalenie `wp-plugin` z `Python-projects` po zgodzie użytkownika.
+
+**Gotowe, gdy:**
+- paczka instaluje się na czystym WordPressie i wszystkie narzędzia działają,
+- użytkownik zainstalował wtyczkę na swojej stronie (najpierw na kopii testowej, jeśli ją ma) i utworzył strony z narzędziami.
+
+**Prompt dla agenta:**
+```
+Wykonaj Etap 9 („Paczka i wdrożenie”) z docs/PLAN.md. Najpierw przeczytaj CLAUDE.md
+i docs/PLAN.md.
+
+1. Dodaj skrypt `npm run zip`, który tworzy dist/numerologia.zip z folderem
+   numerologia/ w środku. Pomiń w paczce .DS_Store i inne pliki systemowe.
+2. Uzupełnij numerologia/readme.txt (opis, instalacja, lista zmian) i ustaw
+   wersję 1.0.0 w nagłówku wtyczki.
+3. Przetestuj paczkę: zainstaluj ją przez WP-CLI w środowisku testowym wp-env
+   (osobna instancja, port 8889) i sprawdź, że wszystkie narzędzia działają.
+4. Napisz użytkownikowi krótką instrukcję instalacji na jego stronie:
+   Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer, potem utworzenie stron
+   z blokami i dodanie ich do menu. Doradź, żeby najpierw użył kopii testowej
+   strony, jeśli ją ma.
+5. Zaproponuj scalenie gałęzi wp-plugin z Python-projects i oznaczenie wersji
+   tagiem v1.0.0. Zrób to dopiero po zgodzie. Wypychanie na GitHuba również
+   tylko po zgodzie.
+Zakończ zgodnie z „Zasadami wspólnymi”. W „Do zbadania” zaznacz, co jest
+naturalnym następnym krokiem.
+```
+
+**Dziennik:** —
+
+---
+
+## Otwarte pytania
+
+| Pytanie | Propozycja | Rozstrzygnąć przed |
+|---|---|---|
+| Czy myślnik i inne znaki, które nie są literami, pomijać tak jak apostrof? | Tak: „Anna-Maria” liczymy jak „AnnaMaria”, jedno słowo | Etapem 3 |
+| Co pokazywać w nagłówku przy imieniu z apostrofem? | „O'Connor”, czyli tak, jak wpisano | Etapem 4 |
+
+## Do zbadania (później, po uzgodnieniu)
+
+- **Warstwa edukacyjna:** „jak to policzono”, znaczenia liczb przy wynikach, słowniczek pojęć, legenda kolorów liczb specjalnych.
+- **Baza wiedzy jako wzorzec bloków,** którego treść właściciel strony edytuje sam.
+- **Opcje bloków,** np. domyślnie rozwinięty wykres albo inny limit słów.
+- **Biblioteki PDF ładowane dopiero po kliknięciu „Zapisz PDF”,** czyli lżejsza strona.
+- **Ujednolicenie reguł redukcji,** tylko na prośbę użytkownika.
+- **Publikacja** w katalogu wordpress.org albo demo w WordPress Playground.
+- **Nazwa głównej gałęzi `Python-projects`** nie pasuje do projektu. Ewentualną zmianę robimy tylko na prośbę, bo dotyczy też GitHuba.
