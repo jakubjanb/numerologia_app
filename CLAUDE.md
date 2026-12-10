@@ -120,11 +120,11 @@ Strona docelowa już istnieje i działa na WordPressie.
 - **Bezpieczeństwo:** w PHP escapowanie wyjścia (`esc_html`, `esc_attr`) i sanityzacja atrybutów shortcode'ów.
 - **Standardy:** WordPress Coding Standards. Wtyczka Plugin Check nie może zgłaszać błędów.
 
-## Środowisko (planowane, jeszcze nieskonfigurowane)
+## Środowisko
 
-- Lokalny WordPress przez `wp-env` (w Dockerze) pod adresem `http://localhost:8888`, login `admin`, hasło `password`.
-- `wp-env` wymaga Node.js, którego na dzień 2026-12-10 nie ma. Homebrew i Docker są zainstalowane.
-- Motywy testowe: Twenty Twenty-Five, Twenty Twenty-One, Astra, GeneratePress i jeden ciemny.
+- Lokalny WordPress (7.2, po polsku) przez `wp-env` w Dockerze pod adresem `http://localhost:8888`, login `admin`, hasło `password`. Włączanie i wyłączanie: `npm run env:start` i `npm run env:stop` (najpierw Docker Desktop). WP-CLI: `npx wp-env run cli wp ...`.
+- Node.js 26 LTS z Homebrew.
+- Motywy testowe: Twenty Twenty-Five, Twenty Twenty-One, Astra, GeneratePress. Ciemna opcja to Twenty Twenty-Five z wariantem stylu „Evening”.
 
 ## Plan prac
 

@@ -3,7 +3,7 @@
 > To jest plan żywy. Po każdym etapie agent uzupełnia dziennik i w razie potrzeby poprawia opisy oraz prompty kolejnych etapów.
 > Cele, reguły obliczeń i decyzje są w [CLAUDE.md](../CLAUDE.md). Ten plik opisuje, **jak i w jakiej kolejności** to zrobić.
 
-Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 1)
+Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 2)
 
 ## Jak korzystać z planu
 
@@ -35,9 +35,10 @@ Na koniec etapu agent:
 2. Mówi użytkownikowi w 2–3 krokach, jak samemu zobaczyć wynik.
 3. Uzupełnia „Dziennik” etapu: co zrobiono, podjęte decyzje, odstępstwa od planu i problemy.
 4. Zmienia status w tabeli „Status” i datę „Ostatnia aktualizacja”.
-5. Przegląda kolejne etapy i poprawia ich opisy lub prompty, jeśli coś się zmieniło. Nowe pomysły dopisuje do „Do zbadania”, a nowe pytania do „Otwartych pytań”.
-6. Aktualizuje `CLAUDE.md`, jeśli zmieniły się decyzje albo struktura repo.
-7. Proponuje jeden commit na etap i robi go po zgodzie użytkownika.
+5. Usuwa „Prompt dla agenta” zakończonego etapu, żeby plan był krótszy. Cel, zakres, „Gotowe, gdy” i dziennik zostają.
+6. Przegląda kolejne etapy i poprawia ich opisy lub prompty, jeśli coś się zmieniło. Nowe pomysły dopisuje do „Do zbadania”, a nowe pytania do „Otwartych pytań”.
+7. Aktualizuje `CLAUDE.md`, jeśli zmieniły się decyzje albo struktura repo.
+8. Proponuje jeden commit na etap i robi go po zgodzie użytkownika.
 
 ## Docelowa struktura repo
 
@@ -79,7 +80,7 @@ Dlaczego tak:
 |---|---|---|---|
 | 0 | Decyzje | — | ✅ 2026-12-10 |
 | 1 | Porządek w repo | low | ✅ 2026-12-10 |
-| 2 | Lokalny WordPress | medium | ⬜ |
+| 2 | Lokalny WordPress | medium | ✅ 2026-12-10 |
 | 3 | Rdzeń obliczeń i testy | high | ⬜ |
 | 4 | Szkielet wtyczki i kalkulator G-NPS | high | ⬜ |
 | 5 | Kwadrat pitagorejski i magiczny | medium | ⬜ |
@@ -121,27 +122,6 @@ Szczegóły są w `CLAUDE.md`.
 - prototyp działa z nowego miejsca: każde z 5 narzędzi wczytuje dane i liczy,
 - `git status` nie pokazuje plików z `.idea/`.
 
-**Prompt dla agenta:**
-```
-Wykonaj Etap 1 („Porządek w repo”) z docs/PLAN.md. Najpierw przeczytaj CLAUDE.md
-i docs/PLAN.md, zwłaszcza „Zasady wspólne” i „Docelową strukturę repo”.
-
-1. Utwórz gałąź wp-plugin z Python-projects. Niezacommitowane CLAUDE.md i
-   docs/PLAN.md mają przejść na nową gałąź.
-2. Przenieś przez `git mv` do prototype/: wszystkie pliki *.html, oba pliki .json
-   i sth-logo.png. SGH.jpeg nie jest używany w żadnym narzędziu, więc zapytaj
-   użytkownika, czy go usunąć, czy też przenieść.
-3. Dodaj .gitignore (node_modules/, dist/, .idea/, .DS_Store, .wp-env.override.json)
-   i usuń .idea/ z repo poleceniem `git rm -r --cached .idea` (pliki zostają na dysku).
-4. Uruchom w tle `python3 -m http.server 8000` w prototype/ i poproś użytkownika,
-   żeby w przeglądarce sprawdził wszystkie narzędzia. Na koniec zatrzymaj serwer.
-5. Napisz krótki README.md po polsku: czym jest projekt, co jest w którym folderze
-   (także w tych, które dopiero powstaną) i jak uruchomić prototyp. Prototyp wymaga
-   lokalnego serwera, bo wczytuje pliki JSON.
-6. Zaktualizuj w CLAUDE.md ścieżki plików prototypu na prototype/...
-Nie zmieniaj zawartości plików prototypu. Zakończ zgodnie z „Zasadami wspólnymi”.
-```
-
 **Dziennik (2026-12-10):**
 - Utworzono gałąź `wp-plugin` z `Python-projects`. Niezacommitowane `CLAUDE.md` i `docs/` przeszły na nią.
 - Przez `git mv` przeniesiono do `prototype/` wszystkie pliki HTML, oba pliki JSON i `sth-logo.png`. Git rozpoznaje je jako zmiany nazwy w 100%, więc zawartość jest bez zmian, a historia zachowana.
@@ -172,36 +152,18 @@ Nie zmieniaj zawartości plików prototypu. Zakończ zgodnie z „Zasadami wspó
 - dostępne są motywy Twenty Twenty-Five, Twenty Twenty-One, Astra, GeneratePress i jedna ciemna opcja,
 - README opisuje, jak włączyć i wyłączyć środowisko.
 
-**Prompt dla agenta:**
-```
-Wykonaj Etap 2 („Lokalny WordPress”) z docs/PLAN.md. Najpierw przeczytaj CLAUDE.md
-i docs/PLAN.md.
-
-1. Sprawdź, czy jest Node.js i czy działa Docker. Jeśli Docker Desktop nie jest
-   uruchomiony, poproś użytkownika o jego włączenie. Jeśli brakuje Node.js, zapytaj
-   o zgodę i zainstaluj wersję LTS przez Homebrew.
-2. Utwórz package.json (private: true) z @wordpress/env jako devDependency
-   i skryptami "env:start", "env:stop" oraz "test": "node --test tests/"
-   (testy powstaną w etapie 3).
-3. Utwórz .wp-env.json:
-   - plugins: ["./numerologia"],
-   - themes: Twenty Twenty-One, Astra i GeneratePress jako paczki .zip
-     z downloads.wordpress.org (Twenty Twenty-Five jest wbudowany w WordPressa),
-   - config: WP_DEBUG i WP_DEBUG_LOG ustawione na true.
-4. Utwórz numerologia/numerologia.php z samym nagłówkiem wtyczki (Plugin Name:
-   Numerologia, Text Domain: numerologia, Requires at least: 6.5, Requires PHP: 7.4,
-   License: GPL-2.0-or-later) i zabezpieczeniem przed bezpośrednim wywołaniem pliku.
-5. Uruchom środowisko. Przez WP-CLI (`npx wp-env run cli wp ...`) włącz wtyczkę
-   i zainstaluj oraz aktywuj język polski.
-6. Do testów na ciemnym tle znajdź ciemny wariant stylu w Twenty Twenty-Five.
-   Jeśli takiego nie ma, dodaj popularny ciemny motyw z katalogu wordpress.org.
-   Swój wybór zapisz w dzienniku.
-7. Dopisz do README sekcję „Lokalny WordPress”: jak włączyć i wyłączyć środowisko,
-   adres i dane logowania.
-Zakończ zgodnie z „Zasadami wspólnymi”.
-```
-
-**Dziennik:** —
+**Dziennik (2026-12-10):**
+- Docker Desktop był wyłączony, więc uruchomiono go poleceniem `open -a Docker` (za zgodą użytkownika). Docker 29.7.2.
+- Node.js zainstalowano po zgodzie przez `brew install node`. Wersja 26.15.0 to aktualna LTS („Lithium”), npm 11.21.3. Homebrew przy okazji zaktualizował zależności lz4, xz i zstd.
+- `package.json` (`private: true`) ma `@wordpress/env` 12.3.0 jako devDependency i skrypty `env:start`, `env:stop` oraz `test`. `npm install` zgłasza 11 podatności (6 moderate, 5 high) w zależnościach wp-env. To narzędzia deweloperskie, które nie trafiają do wtyczki, więc ich nie ruszano. Opcjonalna paczka `fs-ext-extra-prebuilt` (tryb Playground w wp-env) nie dostała zgody na skrypt instalacyjny, co przy Dockerze niczego nie zmienia.
+- `.wp-env.json` ma wtyczkę `./numerologia`, motywy Twenty Twenty-One, Astra i GeneratePress (paczki z downloads.wordpress.org bez numeru wersji, czyli zawsze najnowsze) oraz `WP_DEBUG` i `WP_DEBUG_LOG`.
+- `numerologia/numerologia.php` zawiera nagłówek i zabezpieczenie `ABSPATH`. Poza polami z promptu są w nim Description, Version 0.1.0, License URI i Domain Path `/languages`. Pole Author pominięto, bo nie było ustalone.
+- Środowisko działa: WordPress 7.2 po polsku (`pl_PL` zainstalowany i aktywny przez WP-CLI), wtyczka „Numerologia” włączona. Logowanie `admin` / `password` sprawdzono.
+- Wersje motywów: Twenty Twenty-Five 1.6, Twenty Twenty-One 2.9, Astra 4.14.4, GeneratePress 3.6.1. Domyślnym motywem WordPressa 7.2 jest „ipsum”, więc ustawiono Twenty Twenty-Five jako aktywny.
+- **Ciemna opcja: Twenty Twenty-Five, wariant stylu „Evening”** (`styles/01-evening.json`: tło `#1B1B1B`, tekst `#F0F0F0`). To neutralny ciemny wariant wbudowany w motyw, więc dodatkowy ciemny motyw nie jest potrzebny. Inne ciemne warianty to Twilight (`#131313`), Sunrise (bordowy) i Midnight (fioletowy).
+- Przełączanie wariantu przez WP-CLI sprawdzono i cofnięto. Domyślnie jest włączony jasny styl. Pułapka: wpis `wp_global_styles` utworzony z WP-CLI nie dostaje terminu `wp_theme`, bo WP-CLI działa bez zalogowanego użytkownika, a bez tego terminu WordPress go nie widzi. Trzeba wywołać `wp_set_object_terms( $id, get_stylesheet(), 'wp_theme' )`. Osierocony wpis z pierwszej próby usunięto.
+- wp-env 12 przy `start` uruchamia też instancję testową (port 8889) i ostrzega, że to zachowanie jest przestarzałe. Na razie zostawiono je bez zmian, a uwagę dopisano do etapu 9.
+- Problemów blokujących nie było.
 
 ---
 
@@ -317,8 +279,10 @@ Ten etap ustala wzorce, które powtórzą kolejne narzędzia, więc trzymaj je p
      pliki pl_PL (.po, .mo, .json),
    - polskie teksty mają brzmieć tak jak w prototypie.
 6. Przez WP-CLI utwórz stronę testową „Kalkulator” z dwoma shortcode'ami.
-7. Sprawdź stronę na motywach testowych, przełączając je przez WP-CLI. Jeśli możesz,
-   zrób zrzuty ekranu. Jeśli nie, poproś użytkownika o obejrzenie strony i napisz,
+7. Sprawdź stronę na motywach testowych, przełączając je przez WP-CLI. Ciemna opcja
+   to Twenty Twenty-Five z wariantem „Evening”: Wygląd → Edytor → Style albo
+   WP-CLI (pułapka z terminem wp_theme opisana w dzienniku etapu 2). Po sprawdzeniu
+   przywróć styl domyślny. Jeśli możesz, zrób zrzuty ekranu. Jeśli nie, poproś użytkownika o obejrzenie strony i napisz,
    na co ma zwrócić uwagę.
 Zakończ zgodnie z „Zasadami wspólnymi”. W dzienniku opisz ustalone wzorce, z których
 mają korzystać etapy 5–7.
@@ -516,8 +480,10 @@ i docs/PLAN.md.
    numerologia/ w środku. Pomiń w paczce .DS_Store i inne pliki systemowe.
 2. Uzupełnij numerologia/readme.txt (opis, instalacja, lista zmian) i ustaw
    wersję 1.0.0 w nagłówku wtyczki.
-3. Przetestuj paczkę: zainstaluj ją przez WP-CLI w środowisku testowym wp-env
-   (osobna instancja, port 8889) i sprawdź, że wszystkie narzędzia działają.
+3. Przetestuj paczkę: zainstaluj ją przez WP-CLI w osobnej, czystej instancji
+   WordPressa i sprawdź, że wszystkie narzędzia działają. Instancja testowa wp-env
+   (port 8889) jest w wp-env 12 przestarzała. Jeśli już jej nie ma, użyj osobnego
+   pliku konfiguracji przez `wp-env --config`.
 4. Napisz użytkownikowi krótką instrukcję instalacji na jego stronie:
    Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer, potem utworzenie stron
    z blokami i dodanie ich do menu. Doradź, żeby najpierw użył kopii testowej

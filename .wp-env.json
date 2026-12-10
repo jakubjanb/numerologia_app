@@ -1,0 +1,12 @@
+{
+	"plugins": [ "./numerologia" ],
+	"themes": [
+		"https://downloads.wordpress.org/theme/twentytwentyone.zip",
+		"https://downloads.wordpress.org/theme/astra.zip",
+		"https://downloads.wordpress.org/theme/generatepress.zip"
+	],
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_LOG": true
+	}
+}

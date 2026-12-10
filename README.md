@@ -11,7 +11,8 @@ Obecnie to prototyp w postaci statycznych stron HTML. Powstaje z niego wtyczka W
 | `prototype/` | prototyp: strony HTML narzędzi, dane liter (`letterValues.json`) i liczb specjalnych (`specialNumbers.json`). Punkt odniesienia, nie zmieniamy go. |
 | `docs/` | plan prac i dzienniki etapów |
 | `CLAUDE.md` | cele, reguły obliczeń i decyzje projektu |
-| `numerologia/` | *(powstanie)* kod wtyczki, czyli dokładnie to, co trafi do paczki `.zip` |
+| `numerologia/` | kod wtyczki, czyli dokładnie to, co trafi do paczki `.zip` (na razie sam nagłówek) |
+| `package.json`, `.wp-env.json` | skrypty i konfiguracja lokalnego WordPressa |
 | `tests/` | *(powstanie)* automatyczne testy obliczeń |
 | `dist/` | *(powstanie)* gotowa paczka `.zip`, ignorowana przez git |
 
@@ -25,3 +26,27 @@ python3 -m http.server 8000
 ```
 
 Następnie otwórz w przeglądarce http://localhost:8000. Serwer zatrzymasz klawiszami `Ctrl+C`.
+
+## Lokalny WordPress
+
+Wtyczkę sprawdzamy na lokalnym WordPressie uruchamianym przez [wp-env](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-env/), czyli narzędzie, które stawia WordPressa w kontenerach Dockera.
+
+Wymagania: Node.js (wersja LTS) i działający Docker Desktop.
+
+Za pierwszym razem zainstaluj zależności:
+
+```sh
+npm install
+```
+
+Włączanie i wyłączanie (najpierw uruchom Docker Desktop):
+
+```sh
+npm run env:start   # włącza WordPressa
+npm run env:stop    # wyłącza go; treści i ustawienia zostają
+```
+
+- Strona: http://localhost:8888
+- Panel: http://localhost:8888/wp-admin, login `admin`, hasło `password`
+
+Wtyczka z folderu `numerologia/` jest podpięta bezpośrednio, więc zmiany w plikach widać po odświeżeniu strony. Polecenia WP-CLI uruchamiasz tak: `npx wp-env run cli wp <polecenie>`, np. `npx wp-env run cli wp plugin list`.
