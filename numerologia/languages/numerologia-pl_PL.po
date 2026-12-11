@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Polish\n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-10T23:57:09+00:00\n"
+"PO-Revision-Date: 2026-12-11T00:08:52+00:00\n"
 "POT-Creation-Date: 2026-12-10T20:18:02+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "Project-Id-Version: Numerologia 0.1.0\n"
@@ -636,3 +636,62 @@ msgstr "Ukryj Analizę"
 #: assets/js/tools/squares.js:341
 msgid "Please enter text."
 msgstr "Proszę wpisać tekst."
+
+#: blocks/birth-date/block.json
+msgctxt "block title"
+msgid "Birth Date Analysis"
+msgstr "Analiza daty urodzenia"
+
+#: blocks/birth-date/block.json
+msgctxt "block description"
+msgid "Analyzes a date of birth: a triangle chart with the reduction steps and the four life cycles."
+msgstr "Analizuje datę urodzenia: wykres trójkąta z krokami redukcji i cztery cykle życia."
+
+#: blocks/birth-date/block.json
+#: blocks/calculator/block.json
+#: blocks/knowledge-base/block.json
+#: blocks/magic-square/block.json
+#: blocks/pythagorean-square/block.json
+msgctxt "block keyword"
+msgid "numerology"
+msgstr "numerologia"
+
+#: blocks/calculator/block.json
+msgctxt "block title"
+msgid "G-NPS Calculator"
+msgstr "Kalkulator G-NPS"
+
+#: blocks/calculator/block.json
+msgctxt "block description"
+msgid "Calculates the G-NPS values (Gematrikon, Nous, Psyche, Soma) of up to 5 names, with the vowel and consonant analysis, a chart and PDF export."
+msgstr "Oblicza wartości G-NPS (Gematrikon, Nous, Psyche, Soma) do 5 imion, z analizą samogłosek i spółgłosek, wykresem i zapisem do PDF."
+
+#: blocks/knowledge-base/block.json
+msgctxt "block title"
+msgid "Knowledge Base"
+msgstr "Baza wiedzy"
+
+#: blocks/knowledge-base/block.json
+msgctxt "block description"
+msgid "Numerology basics: the law of vibration, the three cycles of numbers and the meanings of the numbers 1–9, 11 and 22."
+msgstr "Podstawy numerologii: prawo wibracji, trzy cykle liczb i znaczenia liczb 1–9, 11 i 22."
+
+#: blocks/magic-square/block.json
+msgctxt "block title"
+msgid "Magic Square"
+msgstr "Kwadrat magiczny"
+
+#: blocks/magic-square/block.json
+msgctxt "block description"
+msgid "Places the letters of up to 5 words in a 3×3 magic square, with the arrows and dyads analysis and PDF export."
+msgstr "Rozmieszcza litery do 5 słów w kwadracie magicznym 3×3, z analizą strzał i diad oraz zapisem do PDF."
+
+#: blocks/pythagorean-square/block.json
+msgctxt "block title"
+msgid "Pythagorean Square"
+msgstr "Kwadrat pitagorejski"
+
+#: blocks/pythagorean-square/block.json
+msgctxt "block description"
+msgid "Places the letters of up to 5 words in a 3×3 Pythagorean square, with a summary, the arrows and dyads analysis and PDF export."
+msgstr "Rozmieszcza litery do 5 słów w kwadracie pitagorejskim 3×3, z podsumowaniem, analizą strzał i diad oraz zapisem do PDF."

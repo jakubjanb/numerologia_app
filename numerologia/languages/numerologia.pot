@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T23:57:08+00:00\n"
+"POT-Creation-Date: 2026-12-11T00:08:51+00:00\n"
 "Project-Id-Version: Numerologia 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/numerologia\n"
 "X-Domain: numerologia\n"
@@ -634,4 +634,63 @@ msgstr ""
 
 #: assets/js/tools/squares.js:341
 msgid "Please enter text."
+msgstr ""
+
+#: blocks/birth-date/block.json
+msgctxt "block title"
+msgid "Birth Date Analysis"
+msgstr ""
+
+#: blocks/birth-date/block.json
+msgctxt "block description"
+msgid "Analyzes a date of birth: a triangle chart with the reduction steps and the four life cycles."
+msgstr ""
+
+#: blocks/birth-date/block.json
+#: blocks/calculator/block.json
+#: blocks/knowledge-base/block.json
+#: blocks/magic-square/block.json
+#: blocks/pythagorean-square/block.json
+msgctxt "block keyword"
+msgid "numerology"
+msgstr ""
+
+#: blocks/calculator/block.json
+msgctxt "block title"
+msgid "G-NPS Calculator"
+msgstr ""
+
+#: blocks/calculator/block.json
+msgctxt "block description"
+msgid "Calculates the G-NPS values (Gematrikon, Nous, Psyche, Soma) of up to 5 names, with the vowel and consonant analysis, a chart and PDF export."
+msgstr ""
+
+#: blocks/knowledge-base/block.json
+msgctxt "block title"
+msgid "Knowledge Base"
+msgstr ""
+
+#: blocks/knowledge-base/block.json
+msgctxt "block description"
+msgid "Numerology basics: the law of vibration, the three cycles of numbers and the meanings of the numbers 1–9, 11 and 22."
+msgstr ""
+
+#: blocks/magic-square/block.json
+msgctxt "block title"
+msgid "Magic Square"
+msgstr ""
+
+#: blocks/magic-square/block.json
+msgctxt "block description"
+msgid "Places the letters of up to 5 words in a 3×3 magic square, with the arrows and dyads analysis and PDF export."
+msgstr ""
+
+#: blocks/pythagorean-square/block.json
+msgctxt "block title"
+msgid "Pythagorean Square"
+msgstr ""
+
+#: blocks/pythagorean-square/block.json
+msgctxt "block description"
+msgid "Places the letters of up to 5 words in a 3×3 Pythagorean square, with a summary, the arrows and dyads analysis and PDF export."
 msgstr ""

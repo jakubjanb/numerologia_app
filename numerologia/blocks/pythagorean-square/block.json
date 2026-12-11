@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "numerologia/pythagorean-square",
+	"title": "Pythagorean Square",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "Places the letters of up to 5 words in a 3×3 Pythagorean square, with a summary, the arrows and dyads analysis and PDF export.",
+	"keywords": [
+		"numerology"
+	],
+	"textdomain": "numerologia",
+	"supports": {
+		"html": false,
+		"customClassName": false
+	},
+	"editorScript": "numerologia-blocks",
+	"editorStyle": "numerologia",
+	"render": "file:./render.php"
+}

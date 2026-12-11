@@ -1,7 +1,7 @@
 <?php
 /**
  * Shortcodes. Each one calls the render function of its tool, which the
- * blocks will also use.
+ * blocks also use (blocks/<tool>/render.php).
  *
  * @package Numerologia
  */

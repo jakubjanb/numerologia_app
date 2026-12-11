@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "numerologia/magic-square",
+	"title": "Magic Square",
+	"category": "widgets",
+	"icon": "screenoptions",
+	"description": "Places the letters of up to 5 words in a 3×3 magic square, with the arrows and dyads analysis and PDF export.",
+	"keywords": [
+		"numerology"
+	],
+	"textdomain": "numerologia",
+	"supports": {
+		"html": false,
+		"customClassName": false
+	},
+	"editorScript": "numerologia-blocks",
+	"editorStyle": "numerologia",
+	"render": "file:./render.php"
+}

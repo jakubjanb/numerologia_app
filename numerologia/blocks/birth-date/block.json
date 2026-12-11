@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "numerologia/birth-date",
+	"title": "Birth Date Analysis",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Analyzes a date of birth: a triangle chart with the reduction steps and the four life cycles.",
+	"keywords": [
+		"numerology"
+	],
+	"textdomain": "numerologia",
+	"supports": {
+		"html": false,
+		"customClassName": false
+	},
+	"editorScript": "numerologia-blocks",
+	"editorStyle": "numerologia",
+	"render": "file:./render.php"
+}

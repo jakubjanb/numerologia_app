@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "numerologia/calculator",
+	"title": "G-NPS Calculator",
+	"category": "widgets",
+	"icon": "calculator",
+	"description": "Calculates the G-NPS values (Gematrikon, Nous, Psyche, Soma) of up to 5 names, with the vowel and consonant analysis, a chart and PDF export.",
+	"keywords": [
+		"numerology"
+	],
+	"textdomain": "numerologia",
+	"supports": {
+		"html": false,
+		"customClassName": false
+	},
+	"editorScript": "numerologia-blocks",
+	"editorStyle": "numerologia",
+	"render": "file:./render.php"
+}

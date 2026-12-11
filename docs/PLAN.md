@@ -3,7 +3,7 @@
 > To jest plan żywy. Po każdym etapie agent uzupełnia dziennik i w razie potrzeby poprawia opisy oraz prompty kolejnych etapów.
 > Cele, reguły obliczeń i decyzje są w [CLAUDE.md](../CLAUDE.md). Ten plik opisuje, **jak i w jakiej kolejności** to zrobić.
 
-Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-11 (etap 6)
+Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-11 (etap 7)
 
 ## Jak korzystać z planu
 
@@ -56,8 +56,9 @@ numerologia_app/
 │   ├── numerologia.php     plik główny (nagłówek wtyczki, start)
 │   ├── readme.txt          opis wtyczki w formacie WordPressa
 │   ├── includes/           PHP: assets.php (skrypty, style, dane), shortcodes.php,
-│   │                       tools/<narzędzie>.php (renderowanie formularza)
+│   │                       blocks.php, tools/<narzędzie>.php (renderowanie formularza)
 │   ├── blocks/             po jednym folderze na narzędzie (block.json, render.php)
+│   │                       i editor.js (wspólny widok bloków w edytorze)
 │   ├── assets/
 │   │   ├── js/core/        obliczenia, bez dostępu do strony (DOM)
 │   │   ├── js/tools/       interfejs narzędzi i ui.js (wspólne funkcje interfejsu)
@@ -86,7 +87,7 @@ Dlaczego tak:
 | 4 | Szkielet wtyczki i kalkulator G-NPS | high | ✅ 2026-12-10 |
 | 5 | Kwadrat pitagorejski i magiczny | medium | ✅ 2026-12-10 |
 | 6 | Analiza daty urodzenia i baza wiedzy | medium | ✅ 2026-12-11 |
-| 7 | Bloki edytora | medium | ⬜ |
+| 7 | Bloki edytora | medium | ✅ 2026-12-11 |
 | 8 | Kontrola jakości | medium | ⬜ |
 | 9 | Paczka i wdrożenie | low | ⬜ |
 
@@ -446,29 +447,51 @@ Szczegóły są w `CLAUDE.md`.
 - edytor pokazuje podgląd, a na stronie narzędzia działają tak samo jak przez shortcode,
 - bloki działają na motywie blokowym (Twenty Twenty-Five) i klasycznym (Twenty Twenty-One).
 
-**Prompt dla agenta:**
-```
-Wykonaj Etap 7 („Bloki edytora”) z docs/PLAN.md. Najpierw przeczytaj CLAUDE.md
-i docs/PLAN.md, w tym dzienniki etapów 4–6.
-
-1. Dla każdego z 5 narzędzi utwórz numerologia/blocks/<narzędzie>/block.json
-   (apiVersion 3, textdomain numerologia, "render": "file:./render.php").
-   render.php ma wywoływać tę samą funkcję PHP co shortcode, bez duplikowania
-   kodu: numerologia_render_calculator(), numerologia_render_pythagorean_square(),
-   numerologia_render_magic_square(), numerologia_render_birth_date()
-   i numerologia_render_knowledge_base() (includes/tools/). Bloki zarejestruj
-   w PHP przez register_block_type. Baza wiedzy nie ma skryptu, tylko styl.
-2. Napisz jeden prosty skrypt edytora bez kroku budowania: wp.element.createElement
-   i podgląd przez wp.serverSideRender. Jeśli podgląd sprawia problemy, użyj
-   wp.components.Placeholder z nazwą narzędzia i opisz to w dzienniku.
-   Bez opcji w panelu bocznym, bo w tym etapie odtwarzamy prototyp 1:1.
-3. Odśwież tłumaczenia, w tym nazwy i opisy z block.json.
-4. Przez WP-CLI utwórz stronę z pięcioma blokami. Sprawdź edytor i stronę
-   na Twenty Twenty-Five oraz Twenty Twenty-One.
-Zakończ zgodnie z „Zasadami wspólnymi”.
-```
-
-**Dziennik:** —
+**Dziennik (2026-12-11):**
+- **Zrobione:**
+  - `blocks/<narzędzie>/block.json` dla 5 bloków: `numerologia/calculator`, `numerologia/pythagorean-square`, `numerologia/magic-square`, `numerologia/birth-date` i `numerologia/knowledge-base` (apiVersion 3, kategoria „Widżety”, ikony Dashicons, słowo kluczowe „numerology”, po polsku „numerologia”),
+  - `blocks/<narzędzie>/render.php`: jedna linia `echo numerologia_render_…();` z `phpcs:ignore`, bo wynik escapuje funkcja renderująca,
+  - `includes/blocks.php`: rejestracja skryptu edytora `numerologia-blocks` i pięciu bloków (`register_block_type`) na `init` z priorytetem 20,
+  - `blocks/editor.js`, bez budowania: `registerBlockType` z samym `edit`, czyli `useBlockProps()` → `Disabled` → `ServerSideRender`,
+  - tłumaczenia: 11 nowych tekstów (5 nazw, 5 opisów i słowo kluczowe),
+  - strona testowa „Bloki” (ID 23, http://localhost:8888/bloki/) z pięcioma blokami, utworzona przez WP-CLI; README ją wymienia.
+- **Sprawdzone** w Chrome bez okna (DevTools Protocol, z logowaniem do panelu) na Twenty Twenty-Five i Twenty Twenty-One:
+  - **Edytor:**
+    - wyszukiwarka bloków po wpisaniu „Numerologia” pokazuje 5 bloków z polskimi nazwami,
+    - podgląd wszystkich 5 bloków jest bez błędów: styl wtyczki jest w ramce edytora, a przyciski mają klasę zależną od motywu,
+    - karta bloku w panelu bocznym ma polską nazwę i opis,
+    - blok wstawiony z wyszukiwarki od razu pokazuje podgląd.
+  - **Strona:**
+    - te same dane wpisane na stronie z blokami i na stronach z shortcode'ami dają identyczny HTML wyników we wszystkich 5 narzędziach (kalkulator z rozwiniętą analizą i wykresem, oba kwadraty z podsumowaniem i analizą, data z cyklami, baza wiedzy),
+    - PDF kalkulatora się pobiera, na stronie nie ma angielskich tekstów.
+  - **WP-CLI:**
+    - HTML bloku jest taki sam jak HTML shortcode'u (poza numerami id) dla każdego narzędzia,
+    - sam blok bazy wiedzy dołącza tylko styl, bez skryptów,
+    - strona bez narzędzi (Sample Page) nie ładuje żadnego pliku wtyczki na obu motywach.
+  - **Konsola i log:**
+    - na stronie są tylko znane ostrzeżenia html2canvas (`willReadFrequently`) przy PDF,
+    - w edytorze jest jedno ostrzeżenie WordPressa o `global-styles-css-custom-properties-inline-css`, które pojawia się też przy wyłączonej wtyczce,
+    - `debug.log` bez nowych wpisów, `npm test` 183/183, `php -l` bez błędów. Po teście przywrócono Twenty Twenty-Five.
+- **Decyzje:**
+  - **Podgląd przez ServerSideRender działa**, więc zapasowy `Placeholder` nie był potrzebny. Podgląd siedzi w `Disabled` (atrybut `inert`): pola i przyciski w edytorze nie reagują, a wysłanie formularza nie przeładuje ramki edytora. Kliknięcie w podgląd zaznacza blok.
+  - **Styl w edytorze przez `editorStyle`, nie `style`.** Pole `style` w motywach klasycznych może ładować arkusz bloku na każdej stronie. Na stronie styl i skrypty dołącza funkcja renderująca, tak jak przy shortcodzie, więc `block.json` nie ma `style` ani `viewScript`.
+  - **Priorytet 20 na `init`.** `register_block_type()` tłumaczy teksty z `block.json` w chwili rejestracji, a ścieżkę tłumaczeń wtyczki ustawiamy na priorytecie 10. Przy tym samym priorytecie nazwy byłyby po angielsku.
+  - **`supports`:**
+    - `html: false`, bo edycja jako HTML nie ma sensu w bloku generowanym przez serwer,
+    - `customClassName: false`, bo pole „Dodatkowe klasy CSS” nie zadziałałoby na stronie: funkcje renderujące nie używają `get_block_wrapper_attributes()`,
+    - nowe pole WordPressa „Dodatkowy CSS” (panel „Zaawansowane”) zostaje, bo działa: WordPress dodaje swoją klasę do pierwszego znacznika wyniku, czyli do `.nmr-tool`.
+  - **Nazwy bloków są po angielsku** (`numerologia/calculator` itd.), tak jak foldery i funkcje. Zapisują się w treści stron, więc później ich nie zmieniamy. Shortcode'y zostają polskie.
+  - **Nazwa w wyszukiwarce** to „Kalkulator G-NPS” (jak w `CLAUDE.md` i opisie wtyczki), a nie „Kalkulator Numerologiczny” z prototypu. Bloki są w kategorii „Widżety”, bez własnej kategorii.
+  - **Lista 5 bloków** jest w dwóch miejscach: `includes/blocks.php` i `blocks/editor.js`.
+- **Różnice względem prototypu:** brak nowych, bo bloki dają ten sam HTML co shortcode'y.
+- **Problemy i pułapki:**
+  - **Podgląd w Twenty Twenty-One:** przyciski mają w edytorze domyślny wygląd przeglądarki, a tytuły sekcji bazy wiedzy większe odstępy, bo arkusz edytora TT1 styluje mniej elementów niż strona. Na stronie wszystko wygląda jak przy shortcodzie. W TT5 podgląd zgadza się ze stroną.
+  - **Zrzut całej strony dłuższej niż ok. 16 000 px** (strona „Bloki” po uruchomieniu wszystkich narzędzi) w Chrome bez okna powtarza na dole początek strony. To ograniczenie zrzutu, a nie błąd strony.
+  - **Edytor przez DevTools Protocol:**
+    - logowanie przez formularz `wp-login.php`,
+    - okno powitalne wyłącza `wp.data.dispatch('core/preferences').set('core/edit-post','welcomeGuide',false)`,
+    - podgląd jest w ramce `iframe[name="editor-canvas"]`,
+    - przy wyjściu z edytora z niezapisanymi zmianami trzeba zaakceptować okno `beforeunload` (`Page.handleJavaScriptDialog`).
 
 ---
 
@@ -537,7 +560,7 @@ Zakończ zgodnie z „Zasadami wspólnymi”.
 - scalenie `wp-plugin` z `Python-projects` po zgodzie użytkownika.
 
 **Gotowe, gdy:**
-- paczka instaluje się na czystym WordPressie i wszystkie narzędzia działają,
+- paczka instaluje się na czystym WordPressie i wszystkie narzędzia działają jako bloki i jako shortcode'y,
 - użytkownik zainstalował wtyczkę na swojej stronie (najpierw na kopii testowej, jeśli ją ma) i utworzył strony z narzędziami.
 
 **Prompt dla agenta:**
@@ -550,9 +573,10 @@ i docs/PLAN.md.
 2. Uzupełnij numerologia/readme.txt (opis, instalacja, lista zmian) i ustaw
    wersję 1.0.0 w nagłówku wtyczki.
 3. Przetestuj paczkę: zainstaluj ją przez WP-CLI w osobnej, czystej instancji
-   WordPressa i sprawdź, że wszystkie narzędzia działają. Instancja testowa wp-env
-   (port 8889) jest w wp-env 12 przestarzała. Jeśli już jej nie ma, użyj osobnego
-   pliku konfiguracji przez `wp-env --config`.
+   WordPressa i sprawdź, że wszystkie narzędzia działają jako bloki i jako
+   shortcode'y. Instancja testowa wp-env (port 8889) jest w wp-env 12
+   przestarzała. Jeśli już jej nie ma, użyj osobnego pliku konfiguracji przez
+   `wp-env --config`.
 4. Napisz użytkownikowi krótką instrukcję instalacji na jego stronie:
    Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer, potem utworzenie stron
    z blokami i dodanie ich do menu. Doradź, żeby najpierw użył kopii testowej
@@ -580,9 +604,11 @@ Obecnie brak otwartych pytań. Nowe dopisuj w tabeli:
 - **Warstwa edukacyjna:** „jak to policzono”, znaczenia liczb przy wynikach, słowniczek pojęć, legenda kolorów liczb specjalnych.
 - **Baza wiedzy jako wzorzec bloków,** którego treść właściciel strony edytuje sam.
 - **Opcje bloków,** np. domyślnie rozwinięty wykres albo inny limit słów.
+- **Podgląd bloku w okienku wyszukiwarki** (pole `example` w `block.json`). Teraz okienko po najechaniu na blok nie pokazuje podglądu.
+- **Podgląd bloków w edytorze motywów klasycznych** (z etapu 7): w Twenty Twenty-One przyciski mają tam wygląd przeglądarki. Na stronie wszystko jest w porządku.
 - **Biblioteki PDF ładowane dopiero po kliknięciu „Zapisz PDF”,** czyli lżejsza strona.
 - **Ujednolicenie reguł redukcji,** tylko na prośbę użytkownika.
 - **Automatyczne sprawdzanie stylu kodu** według WordPress Coding Standards: ESLint z `@wordpress/eslint-plugin` dla JS i PHPCS z WPCS dla PHP, np. w etapie 8. Wymaga instalacji paczek, więc najpierw zgoda użytkownika.
-- **Skrypt do zrzutów ekranu w repo** (Chrome bez okna przez DevTools Protocol, bez instalowania paczek), żeby kolejne etapy i testy wyglądu nie pisały go od nowa. W etapach 4–6 powstawał trzy razy, więc dobrze byłoby zrobić to najpóźniej w etapie 8. Powinien umieć: otworzyć stronę z wybranym identyfikatorem przeglądarki (tryb Safari), wcisnąć Enter z `text: '\r'`, zrobić zrzut całej strony i zebrać błędy konsoli. Porównanie z prototypem wymaga serwera `python3 -m http.server` w `prototype/`.
+- **Skrypt do zrzutów ekranu w repo** (Chrome bez okna przez DevTools Protocol, bez instalowania paczek), żeby kolejne etapy i testy wyglądu nie pisały go od nowa. W etapach 4–7 powstawał cztery razy, więc dobrze byłoby zrobić to najpóźniej w etapie 8. Powinien umieć: otworzyć stronę z wybranym identyfikatorem przeglądarki (tryb Safari), wcisnąć Enter z `text: '\r'`, zrobić zrzut całej strony, zebrać błędy konsoli, zalogować się do panelu i otworzyć edytor (pułapki w dzienniku etapu 7). Porównanie z prototypem wymaga serwera `python3 -m http.server` w `prototype/`.
 - **Publikacja** w katalogu wordpress.org albo demo w WordPress Playground.
 - **Nazwa głównej gałęzi `Python-projects`** nie pasuje do projektu. Ewentualną zmianę robimy tylko na prośbę, bo dotyczy też GitHuba.

@@ -27,6 +27,7 @@ require_once NUMEROLOGIA_DIR . 'includes/tools/squares.php';
 require_once NUMEROLOGIA_DIR . 'includes/tools/birth-date.php';
 require_once NUMEROLOGIA_DIR . 'includes/tools/knowledge-base.php';
 require_once NUMEROLOGIA_DIR . 'includes/shortcodes.php';
+require_once NUMEROLOGIA_DIR . 'includes/blocks.php';
 
 /**
  * Loads the translations bundled in the languages/ folder.

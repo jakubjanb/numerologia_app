@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "numerologia/knowledge-base",
+	"title": "Knowledge Base",
+	"category": "widgets",
+	"icon": "book",
+	"description": "Numerology basics: the law of vibration, the three cycles of numbers and the meanings of the numbers 1–9, 11 and 22.",
+	"keywords": [
+		"numerology"
+	],
+	"textdomain": "numerologia",
+	"supports": {
+		"html": false,
+		"customClassName": false
+	},
+	"editorScript": "numerologia-blocks",
+	"editorStyle": "numerologia",
+	"render": "file:./render.php"
+}
