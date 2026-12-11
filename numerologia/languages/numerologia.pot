@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T20:55:50+00:00\n"
+"POT-Creation-Date: 2026-12-10T23:57:08+00:00\n"
 "Project-Id-Version: Numerologia 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/numerologia\n"
 "X-Domain: numerologia\n"
@@ -24,6 +24,14 @@ msgstr ""
 msgid "Numerology tools: G-NPS calculator, Pythagorean square, magic square, birth date analysis and knowledge base."
 msgstr ""
 
+#: includes/tools/birth-date.php:35
+msgid "Enter your date of birth:"
+msgstr ""
+
+#: includes/tools/birth-date.php:39
+msgid "Analyze"
+msgstr ""
+
 #: includes/tools/calculator.php:30
 msgid "Enter a name or names"
 msgstr ""
@@ -35,6 +43,244 @@ msgstr ""
 
 #: includes/tools/calculator.php:34
 msgid "Calculate"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:24
+msgid "Cycle of Nature"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:24
+msgid "Impulse, relationship, expression."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:25
+msgid "Cycle of the Human"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:25
+msgid "Structure, change, responsibility, reflection."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:26
+msgid "Cycle “beyond”"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:26
+msgid "Influence, universalism, inspiration, fulfilment."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:33
+msgid "Initiative, independence, creativity, pioneering."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:34
+msgid "Passivity / “dormancy”, limited action."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:35
+msgid "Egoism, domination, pride, forcing one’s own will."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:39
+msgid "Cooperation, sensitivity, bringing perspectives together."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:40
+msgid "Submissiveness, lukewarmness, no direction of one’s own."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:41
+msgid "Excessive criticism, dependence on opinions, posing."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:45
+msgid "Expression, humor, communication, creative action."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:46
+msgid "Apathy towards beauty/art, chaos and absent-mindedness."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:47
+msgid "Distraction, hedonism, wasting energy."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:51
+msgid "Work, structure, responsibility, consistency."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:52
+msgid "A sense of being enslaved, no growth or interests."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:53
+msgid "Rigidity, excessive control, the “burden” of duties."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:57
+msgid "Change, curiosity, magnetism, seeking experiences."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:58
+msgid "Routine without purpose or chaos without reflection."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:59
+msgid "Instability, impulsiveness, manipulation."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:63
+msgid "Care, harmony, family, social responsibility."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:64
+msgid "Overload of roles, neglecting oneself."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:65
+msgid "Imposing one’s will, worrying, need for recognition."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:69
+msgid "Reflection, wisdom, self-discipline, depth."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:70
+msgid "Closed-off emotions, “dreaming without doing”."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:71
+msgid "Cynicism, isolation, chaotic interests."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:75
+msgid "Effectiveness, management, carrying out plans, influence."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:76
+msgid "A sense of “bad luck”, no stable ground."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:77
+msgid "Ruthlessness, abuse, materialism without ethics."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:81
+msgid "Humanitarianism, a broad perspective, empathy."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:82
+msgid "Giving in to passions and to pressure from others."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:83
+msgid "Sarcasm, playing interests against each other, destructive ambition."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:87
+msgid "Inspiration, intuition, dynamic ideas, a “spark” for others."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:88
+msgid "Doubt, dependence, putting off action."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:89
+msgid "Escape into extremes, self-destruction, lack of ethics."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:93
+msgid "Great achievement, building on a large scale, agency."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:94
+msgid "Inertia, overload, low mood and energy."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:95
+msgid "Risk of destruction, abuse and irresponsibility."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:102
+msgid "Collected explanations and summaries of the key concepts."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:107
+msgid "Note: the descriptions below are <strong>an educational adaptation</strong> (paraphrase/summary). If you want to paste verbatim text from a publication, make sure you have the rights to it."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:116
+msgid "What is numerology?"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:117
+msgid "Introduction: why we calculate numbers and how to understand “vibrations”."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:121
+msgid "Numerology is a system of symbolic interpretation in which numbers are assigned specific qualities (e.g. traits, tendencies, ways of acting). In practice you will often come across the “vibrational” approach: a number is treated as a shorthand description of an energy that can manifest itself in various forms."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:122
+msgid "Keep in mind that most meanings of numbers describe three perspectives: the supportive aspect (positive), difficulties (negative) and the state “in between” (stagnation / inertia)."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:128
+msgid "The Law of Vibration (poles and the “middle point”)"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:129
+msgid "Why the same number can be “bright”, “dark” and “neutral”."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:133
+msgid "The law of vibration can be understood as a principle of opposites: what manifests itself in one direction has its counterpart on the other side. In the interpretation of numbers this means that a given vibration can reveal itself as a constructive trait or as a hindering extreme."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:134
+msgid "Between the extremes there is also the “point where the pendulum stops” – a state of inertia and stagnation, when the energy goes neither towards growth nor towards destruction. This often shows itself as a lack of initiative, procrastination, being “stuck”."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:137
+msgid "Three cycles of numbers"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:153
+msgid "Meanings of numbers (1–9, 11, 22) — summary"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:154
+msgid "Table: positive / shadow / middle point."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:162
+#: assets/js/tools/birth-date.js:165
+#: assets/js/tools/squares.js:130
+msgid "Number"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:163
+msgid "Positive aspect (examples)"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:164
+msgid "Middle point"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:165
+msgid "Negative aspect (examples)"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:180
+msgid "This summary is educational — interpretations are conventional and depend on the school of numerology."
+msgstr ""
+
+#: includes/tools/knowledge-base.php:186
+msgid "Sources / authorship"
+msgstr ""
+
+#: includes/tools/knowledge-base.php:187
+msgid "If you add quotations, respect copyright and cite your sources."
 msgstr ""
 
 #: includes/tools/squares.php:36
@@ -53,6 +299,126 @@ msgstr ""
 
 #: includes/tools/squares.php:45
 msgid "Generate squares"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:129
+#: assets/js/tools/birth-date.js:229
+msgid "Day"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:130
+#: assets/js/tools/birth-date.js:234
+msgid "Month"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:131
+#: assets/js/tools/birth-date.js:250
+msgid "Year"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:155
+msgid "I - month number"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:156
+msgid "II - day number"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:157
+msgid "III - year number"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:158
+msgid "IV - date number"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:164
+msgid "Life cycle"
+msgstr ""
+
+#. translators: Column of the life cycles table: the years of age ruled by the number, e.g. 1-27.
+#: assets/js/tools/birth-date.js:167
+msgid "Rules (years of age)"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:182
+msgid "Show life cycles"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:183
+msgid "Hide life cycles"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:236
+msgid "January"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:237
+msgid "February"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:238
+msgid "March"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:239
+msgid "April"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:240
+msgid "May"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:241
+msgid "June"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:242
+msgid "July"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:243
+msgid "August"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:244
+msgid "September"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:245
+msgid "October"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:246
+msgid "November"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:247
+msgid "December"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:311
+msgid "Please select a date of birth."
+msgstr ""
+
+#: assets/js/tools/birth-date.js:315
+msgid "The date entered is invalid."
+msgstr ""
+
+#. translators: %d: number of days in the selected month.
+#: assets/js/tools/birth-date.js:346
+#, js-format
+msgid "The selected month has only %d day."
+msgid_plural "The selected month has only %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/tools/birth-date.js:374
+msgid "Analyzing…"
+msgstr ""
+
+#: assets/js/tools/birth-date.js:383
+msgid "Analysis results are ready."
 msgstr ""
 
 #. translators: 1: Soma value of the first letter, 2: Soma value of the last letter.
@@ -215,10 +581,6 @@ msgstr[1] ""
 #: assets/js/tools/squares.js:62
 #, js-format
 msgid "Magic square for: \"%s\""
-msgstr ""
-
-#: assets/js/tools/squares.js:130
-msgid "Number"
 msgstr ""
 
 #: assets/js/tools/squares.js:157

@@ -52,20 +52,31 @@ function numerologia_register_assets() {
 	);
 	wp_set_script_translations( 'numerologia-squares', 'numerologia', NUMEROLOGIA_DIR . 'languages' );
 
+	wp_register_script(
+		'numerologia-birth-date',
+		$url . 'js/tools/birth-date.js',
+		array( 'wp-i18n', 'numerologia-core', 'numerologia-ui' ),
+		NUMEROLOGIA_VERSION,
+		$args
+	);
+	wp_set_script_translations( 'numerologia-birth-date', 'numerologia', NUMEROLOGIA_DIR . 'languages' );
+
 	wp_register_style( 'numerologia', $url . 'css/numerologia.css', array(), NUMEROLOGIA_VERSION );
 }
 add_action( 'init', 'numerologia_register_assets' );
 
 /**
  * Enqueues the stylesheet and the script of one tool (with its dependencies).
- * The first call also adds the data for the calculation core.
+ * The first call of a tool that needs them also adds the letter values and
+ * special numbers for the calculation core.
  *
- * @param string $handle Script handle of the tool, e.g. 'numerologia-calculator'.
+ * @param string $handle     Script handle of the tool, e.g. 'numerologia-calculator'.
+ * @param bool   $needs_data Whether the tool uses the letter values and special numbers.
  */
-function numerologia_enqueue_tool( $handle ) {
+function numerologia_enqueue_tool( $handle, $needs_data = true ) {
 	static $data_added = false;
 
-	if ( ! $data_added ) {
+	if ( $needs_data && ! $data_added ) {
 		wp_add_inline_script( 'numerologia-core', numerologia_data_script(), 'before' );
 		$data_added = true;
 	}

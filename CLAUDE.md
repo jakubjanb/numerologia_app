@@ -63,7 +63,7 @@ Strona docelowa już istnieje i działa na WordPressie.
 - „Zapisz PDF” osobno dla każdego kwadratu.
 
 ### Analiza daty urodzenia
-- Pole daty. W Safari i w przeglądarkach bez pola daty zamiast niego są trzy listy: dzień, miesiąc, rok. Walidacja wykrywa brak daty i nieprawidłową datę.
+- Pole daty. W Safari (także we wszystkich przeglądarkach na iPhonie i iPadzie) i w przeglądarkach bez pola daty zamiast niego są trzy listy: dzień, miesiąc, rok. Użytkownik zdecydował w etapie 6, że listy zostają, choć obecne Safari ma pole daty. Walidacja wykrywa brak daty i nieprawidłową datę.
 - Wykres SVG: okrąg i trójkąt z animacją rysowania. Przy bokach trójkąta są podpisy DZIEŃ, MIESIĄC, ROK i kolejne kroki redukcji według reguły C. W środku jest suma wszystkich cyfr daty i jej redukcja.
 - „Pokaż Cykle życia”:
   - I: liczba miesiąca, lata życia 1–27,
@@ -73,7 +73,7 @@ Strona docelowa już istnieje i działa na WordPressie.
 - To narzędzie nie ma PDF.
 
 ### Baza wiedzy
-- Rozwijane sekcje: „Czym jest numerologia?”, „Prawo Wibracji”, „Trzy cykle liczb” oraz „Znaczenia liczb (1–9, 11, 22)” w formie tabeli: aspekt dodatni, punkt środkowy, aspekt ujemny.
+- Trzy rozwijane sekcje: „Czym jest numerologia?”, „Prawo Wibracji” (z podsekcją „Trzy cykle liczb”) oraz „Znaczenia liczb (1–9, 11, 22)” w formie tabeli: aspekt dodatni, punkt środkowy, aspekt ujemny.
 - Treść jest opracowaniem (parafrazą). Zachowujemy notę o prawach do tekstu.
 
 ## Reguły obliczeń
@@ -103,7 +103,7 @@ Strona docelowa już istnieje i działa na WordPressie.
 5. **Zapis znaków.** Przed obliczeniami ujednolicamy tekst do postaci Unicode NFC. Dzięki temu tekst wklejony jako „litera + osobny znak diakrytyczny” liczy się i wyświetla tak samo jak wpisany z klawiatury.
 6. **Greka w danych.** `numerologia/data/letterValues.json` to dane prototypu bez zmian oraz 59 greckich znaków z commita `cdd38c2` (24 litery wielkie i małe, ς oraz archaiczne Ϛ Ϝ Ϙ Ϟ Ϡ), które zniknęły przy merge'u `ac6c22e`.
 7. **ß w analizie samogłosek.** Prototyp zamieniał tekst na wielkie litery, a „ß” dawało wtedy „SS”, więc w analizie liczyło się dwa razy, a w tabeli raz. Teraz w analizie jest jedną spółgłoską (wartości ma takie same jak S). Przykład „Strauß”: Soma spółgłosek 13 zamiast 14.
-8. **Listy dzień/miesiąc/rok w analizie daty.** Gdy wybrany dzień nie istnieje w miesiącu (np. 31 lutego), prototyp pokazywał błąd, ale liczył poprzednio wybraną datę. Teraz przy tym błędzie data jest czyszczona, więc „Analizuj” pokazuje komunikat o braku daty. Do wdrożenia w etapie 6.
+8. **Listy dzień/miesiąc/rok w analizie daty.** Gdy wybrany dzień nie istnieje w miesiącu (np. 31 lutego), prototyp pokazywał błąd, ale liczył poprzednio wybraną datę. Teraz przy tym błędzie data jest czyszczona, więc „Analizuj” pokazuje komunikat o braku daty. Wdrożone w etapie 6.
 
 ## Założenia techniczne wtyczki
 

@@ -3,7 +3,7 @@
 > To jest plan żywy. Po każdym etapie agent uzupełnia dziennik i w razie potrzeby poprawia opisy oraz prompty kolejnych etapów.
 > Cele, reguły obliczeń i decyzje są w [CLAUDE.md](../CLAUDE.md). Ten plik opisuje, **jak i w jakiej kolejności** to zrobić.
 
-Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-10 (etap 5)
+Utworzono: 2026-12-10 · Ostatnia aktualizacja: 2026-12-11 (etap 6)
 
 ## Jak korzystać z planu
 
@@ -85,7 +85,7 @@ Dlaczego tak:
 | 3 | Rdzeń obliczeń i testy | high | ✅ 2026-12-10 |
 | 4 | Szkielet wtyczki i kalkulator G-NPS | high | ✅ 2026-12-10 |
 | 5 | Kwadrat pitagorejski i magiczny | medium | ✅ 2026-12-10 |
-| 6 | Analiza daty urodzenia i baza wiedzy | medium | ⬜ |
+| 6 | Analiza daty urodzenia i baza wiedzy | medium | ✅ 2026-12-11 |
 | 7 | Bloki edytora | medium | ⬜ |
 | 8 | Kontrola jakości | medium | ⬜ |
 | 9 | Paczka i wdrożenie | low | ⬜ |
@@ -386,31 +386,48 @@ Szczegóły są w `CLAUDE.md`.
 - baza wiedzy ma tę samą treść i sekcje co prototyp, razem z notą o prawach,
 - polskie teksty, motywy testowe i dwa egzemplarze na stronie działają poprawnie.
 
-**Prompt dla agenta:**
-```
-Wykonaj Etap 6 („Analiza daty urodzenia i baza wiedzy”) z docs/PLAN.md. Najpierw
-przeczytaj CLAUDE.md i docs/PLAN.md, w tym dzienniki etapów 4–5, i trzymaj się
-ustalonych wzorców.
-
-1. Analiza daty (assets/js/tools/birth-date.js i shortcode [numerologia_data_urodzenia]):
-   odtwórz 1:1 prototype/analiza_daty_urodzenia.html, czyli pole daty, walidację,
-   trójkąt SVG z animacją rysowania, kroki redukcji i cykle życia. Obliczenia bierz
-   z core (analyzeDate, validateDate, daysInMonth). Zapasowe listy (dzień, miesiąc,
-   rok) prototyp włącza dla każdego Safari. Zapytaj użytkownika, czy je zachować,
-   skoro obecne Safari obsługuje pole daty. Domyślnie zachowaj. W listach wdróż
-   poprawkę 8 z CLAUDE.md (czyszczenie daty przy nieistniejącym dniu).
-   Skrypt numerologia-birth-date zależy tylko od wp-i18n, core i ui (bez bibliotek).
-2. Baza wiedzy (shortcode [numerologia_baza_wiedzy]): treść z prototype/baza_wiedzy.html
-   w szablonie PHP. Teksty mają być tłumaczalne, sekcje rozwijane przez <details>,
-   a nota o prawach do tekstu musi zostać. Bez JS: funkcja renderująca dołącza
-   tylko styl (wp_enqueue_style( 'numerologia' )).
-3. Odśwież tłumaczenia i uzupełnij polskie teksty. Długie akapity bazy wiedzy
-   przenieś do .po dokładnie w brzmieniu z prototypu.
-4. Utwórz strony testowe przez WP-CLI i sprawdź je na motywach testowych.
-Zakończ zgodnie z „Zasadami wspólnymi”.
-```
-
-**Dziennik:** —
+**Dziennik (2026-12-11):**
+- **Decyzja użytkownika na starcie:** zapasowe listy dzień/miesiąc/rok zostają jak w prototypie, czyli w Safari, we wszystkich przeglądarkach na iPhonie i iPadzie (przedstawiają się jako Safari) oraz tam, gdzie nie ma pola daty.
+- **Zrobione:**
+  - `includes/tools/birth-date.php`: `numerologia_render_birth_date()`, czyli etykieta, pole daty (bez `name`, `max="9999-12-31"`, `aria-describedby` do miejsca na komunikat), miejsce na komunikat, przycisk; formularz ma `novalidate`, bo prototyp nie miał walidacji przeglądarki i liczył też daty po `max`,
+  - `assets/js/tools/birth-date.js` (uchwyt `numerologia-birth-date`: wp-i18n, core, ui): ustawianie `max` na dzisiaj, listy w trybie Safari, walidacja przy zmianie i przy „Analizuj”, trójkąt SVG budowany przez `createElementNS` (pozycje i odstępy jak w prototypie), cykle życia z przełącznikiem `ui.toggle()`, 100 ms stanu „Analizuję...”, komunikat dla czytników ekranu i przewinięcie do wyników,
+  - `includes/tools/knowledge-base.php`: `numerologia_render_knowledge_base()` dołącza tylko styl (strona nie ładuje żadnego skryptu wtyczki); 3 sekcje `<details>`, nota o prawach (`wp_kses` przepuszcza tylko `<strong>`), stopka „Źródła / autorstwo”,
+  - shortcode'y `[numerologia_data_urodzenia]` i `[numerologia_baza_wiedzy]`, style obu narzędzi w `numerologia.css`, klasa `.nmr-sr-only`,
+  - `numerologia_enqueue_tool( $handle, $needs_data = true )`: analiza daty podaje `false`, więc jej strona nie dostaje 16 KB danych liter,
+  - tłumaczenia: 88 nowych tekstów. Skrypt sprawdził, że każdy polski tekst bazy wiedzy i analizy daty występuje dosłownie w prototypie,
+  - strony testowe „Analiza daty urodzenia” (ID 19, http://localhost:8888/analiza-daty-urodzenia/, dwa shortcode'y) i „Baza wiedzy” (ID 20, http://localhost:8888/baza-wiedzy/).
+- **Sprawdzone** w Chrome bez okna (DevTools Protocol):
+  - **Porównanie z prototypem na 60 datach** (m.in. 0001-01-01, 9999-12-31, 29.02.2024, dni 11/22/29, 40 losowych): wszystkie elementy SVG (okręgi, punkty trójkąta, położenie i treść każdego tekstu) i cała tabela cykli są identyczne, 120/120.
+  - **Zachowanie (57 sprawdzeń):** polskie teksty, pusta data (komunikat, fokus na polu), Enter, „Analizuję...”, komunikat dla czytników, przełącznik cykli z `aria-expanded`, dwa niezależne egzemplarze, tryb Safari i Chrome na iPhonie (listy: 31 dni, polskie miesiące, 101 lat, strzałki między listami), **poprawka 8** (31.01.2023 → zmiana na luty → „Wybrany miesiąc ma tylko 28 dni.” → „Analizuj” pokazuje „Proszę wybrać datę urodzenia.”, a nie wynik z 31 stycznia), 29 lutego w roku przestępnym, `prefers-reduced-motion` (wszystko widoczne od razu), baza wiedzy (treść, nota, otwieranie myszą i klawiaturą, brak skryptów).
+  - **Pokrycie treści bazy:** z 80 tekstów prototypu we wtyczce brakuje tylko „Baza wiedzy” (tytuł strony) i „← Powrót”.
+  - **Motywy:** Twenty Twenty-Five, wariant Evening, Twenty Twenty-One, Astra, GeneratePress, telefon 390 px. Konsola i `debug.log` bez błędów, `npm test` 183/183. Po teście przywrócono Twenty Twenty-Five z domyślnym stylem.
+- **Decyzje:**
+  - **Akapity bazy wiedzy to `div` z odstępem**, a „Trzy cykle liczb” siedzi w `div` z górnym odstępem (wzorzec z etapu 4). Twenty Twenty-One zeruje marginesy `p`, a Astra i GeneratePress dają duże.
+  - **Strzałka ▾ w `summary` jest ustawiona absolutnie.** Wiele motywów ma z normalize.css `summary { display: list-item }`, które wygrywa z `:where()`. W Twenty Twenty-One strzałka stała przez to za opisem.
+  - **Tabela znaczeń** ma `box-sizing: border-box` w polu przewijanym w bok. Bez tego ramka motywu wystawała o 1 px i w systemach z widocznymi paskami (Windows) pojawiłby się pasek przewijania.
+  - **Komórki tabeli znaczeń** mają odstęp 0.5em (w TT5 tabela mieści się wtedy bez przewijania). Na telefonie tabela przewija się w swoim polu, jak w prototypie.
+  - **Rozmiary w SVG** są w jednostkach `viewBox` (jak w prototypie) i skalują się z wykresem; wykres ma najwyżej 31,25em, czyli 500 px przy 16 px.
+  - **Komunikat „Wyniki analizy są gotowe.”** trafia do stałego obszaru `aria-live` w narzędziu. Prototyp za każdym razem tworzył nowy element w `body`, a czytniki ekranu często takiego nie odczytują.
+- **Różnice względem prototypu** (zgłoszone użytkownikowi):
+  - **Analiza daty:**
+    - brak nagłówka i linku powrotu, przyciski w kolorach motywu, wykres w odcieniach koloru tekstu motywu,
+    - brak podpowiedzi „DD-MM-RRRR”, bo w prototypie była zawsze niewidoczna (CSS ją ukrywał), a czytnik ekranu czytał ją jako opis pola,
+    - brak ikony kalendarza dla Firefoksa (`@-moz-document` dawno nie działa), a szara ikona w Chrome i Safari zostaje,
+    - pole nazywa widoczna etykieta zamiast `aria-label="Data urodzenia"`, a grupa list nazywa się tą samą etykietą,
+    - po błędzie w trybie list fokus trafia na listę dni (prototyp próbował ustawić go na ukrytym polu),
+    - przewijanie do wyników jest natychmiastowe, a animacje wyłączone przy `prefers-reduced-motion`,
+    - poprawka 8.
+  - **Baza wiedzy:**
+    - brak nagłówka „Baza wiedzy” (tytuł strony), linku „← Powrót” i logo STH,
+    - tytuły sekcji mają rozmiar i marginesy `h2` motywu (w prototypie mały pogrubiony tekst; w TT1 i Astrze są duże), a akapity rozmiar tekstu motywu (w prototypie mniejszy),
+    - nota ma neutralne tło z koloru tekstu zamiast indygo, a kolumny tabeli zielony, szary i czerwony zmieszane z kolorem tekstu,
+    - karty „Trzech cykli” układają się w 3 kolumny, gdy jest miejsce (w prototypie od 640 px szerokości okna),
+    - nagłówki tabeli mają `scope="col"`.
+- **Problemy i pułapki:**
+  - **Enter przez DevTools Protocol:** `Input.dispatchKeyEvent` z samym `keyDown` nie wysyła formularza. Potrzebny jest `text: '\r'`, bo dopiero wtedy przeglądarka generuje znak.
+  - **Tryb Safari w Chrome:** `Emulation.setUserAgentOverride` z identyfikatorem Safari przed wczytaniem strony.
+  - **Wariant Evening:** tym razem włączony przez `wp --user=admin eval`. Odczyt `styles/01-evening.json` z folderu motywu, usunięcie pól `title` i `slug`, zapis do wpisu ID 7. Przywrócenie jak w etapie 4.
+  - Skrypt zrzutów znów trzeba było napisać od nowa (trzeci raz), więc warto go wreszcie przenieść do repo (punkt w „Do zbadania”).
 
 ---
 
@@ -436,10 +453,11 @@ i docs/PLAN.md, w tym dzienniki etapów 4–6.
 
 1. Dla każdego z 5 narzędzi utwórz numerologia/blocks/<narzędzie>/block.json
    (apiVersion 3, textdomain numerologia, "render": "file:./render.php").
-   render.php ma wywoływać tę samą funkcję PHP co shortcode
-   (numerologia_render_<narzędzie>() z includes/tools/, dla kwadratów
-   numerologia_render_pythagorean_square() i numerologia_render_magic_square()),
-   bez duplikowania kodu. Bloki zarejestruj w PHP przez register_block_type.
+   render.php ma wywoływać tę samą funkcję PHP co shortcode, bez duplikowania
+   kodu: numerologia_render_calculator(), numerologia_render_pythagorean_square(),
+   numerologia_render_magic_square(), numerologia_render_birth_date()
+   i numerologia_render_knowledge_base() (includes/tools/). Bloki zarejestruj
+   w PHP przez register_block_type. Baza wiedzy nie ma skryptu, tylko styl.
 2. Napisz jeden prosty skrypt edytora bez kroku budowania: wp.element.createElement
    i podgląd przez wp.serverSideRender. Jeśli podgląd sprawia problemy, użyj
    wp.components.Placeholder z nazwą narzędzia i opisz to w dzienniku.
@@ -469,6 +487,11 @@ Zakończ zgodnie z „Zasadami wspólnymi”.
   - kontrast,
 - zgodność z Elementorem (widżet „Shortcode”), z wtyczką cache i z ekranem telefonu (z etapu 4: na 390 px tabela G-NPS i tabela samogłosek wychodzą poza ekran; z etapu 5: nagłówek z bardzo długim słowem, np. „Kwadrat dla: "Konstantynopolitańczykówna"”, też wychodzi poza ekran, w kalkulatorze zapewne tak samo),
 - z etapu 5: pusta komórka nagłówka w tabelach strzał i diad (jak w prototypie), siatka kwadratu z samych `div` (czytnik czyta „3, l, c, 6…”), kontrast ✓/✗ na tłach (ok. 3,6–4,4:1) i szarych cyfr komórek,
+- z etapu 6:
+  - wykres daty (SVG) nie ma opisu dla czytników ekranu, które czytają tylko kolejne liczby i podpisy,
+  - w bazie wiedzy nagłówek `h2` w `summary` może przestać być nagłówkiem dla czytnika, bo `summary` jest przyciskiem,
+  - strzałka ▾ jest drobna (ten sam znak co w prototypie),
+  - tytuły sekcji mają rozmiar `h2` motywu (duże w TT1 i Astrze), więc trzeba ocenić je razem z nagłówkami wyników z etapu 4,
 - kompletne polskie tłumaczenia.
 
 **Gotowe, gdy:**
@@ -560,6 +583,6 @@ Obecnie brak otwartych pytań. Nowe dopisuj w tabeli:
 - **Biblioteki PDF ładowane dopiero po kliknięciu „Zapisz PDF”,** czyli lżejsza strona.
 - **Ujednolicenie reguł redukcji,** tylko na prośbę użytkownika.
 - **Automatyczne sprawdzanie stylu kodu** według WordPress Coding Standards: ESLint z `@wordpress/eslint-plugin` dla JS i PHPCS z WPCS dla PHP, np. w etapie 8. Wymaga instalacji paczek, więc najpierw zgoda użytkownika.
-- **Skrypt do zrzutów ekranu w repo** (Chrome bez okna przez DevTools Protocol, bez instalowania paczek), żeby kolejne etapy i testy wyglądu nie pisały go od nowa.
+- **Skrypt do zrzutów ekranu w repo** (Chrome bez okna przez DevTools Protocol, bez instalowania paczek), żeby kolejne etapy i testy wyglądu nie pisały go od nowa. W etapach 4–6 powstawał trzy razy, więc dobrze byłoby zrobić to najpóźniej w etapie 8. Powinien umieć: otworzyć stronę z wybranym identyfikatorem przeglądarki (tryb Safari), wcisnąć Enter z `text: '\r'`, zrobić zrzut całej strony i zebrać błędy konsoli. Porównanie z prototypem wymaga serwera `python3 -m http.server` w `prototype/`.
 - **Publikacja** w katalogu wordpress.org albo demo w WordPress Playground.
 - **Nazwa głównej gałęzi `Python-projects`** nie pasuje do projektu. Ewentualną zmianę robimy tylko na prośbę, bo dotyczy też GitHuba.

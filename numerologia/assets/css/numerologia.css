@@ -58,6 +58,19 @@
 	display: none !important;
 }
 
+/* Text only for screen readers. */
+.nmr-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	border: 0;
+	white-space: nowrap;
+}
+
 /* Form */
 :where(.nmr-form) {
 	margin-block-end: 2em;
@@ -339,6 +352,338 @@
 	font-weight: 700;
 }
 
+/* Birth date analysis. The form is narrow and centered, as in the prototype
+   (at most 384 px at a 16 px font). */
+:where(.nmr-birth-date .nmr-form) {
+	max-width: 24em;
+	margin-inline: auto;
+}
+
+:where(.nmr-birth-date .nmr-label) {
+	font-size: 1.125em;
+	font-weight: 500;
+	text-align: center;
+}
+
+:where(.nmr-date-input) {
+	font-size: 1.125em;
+	text-align: center;
+}
+
+/* Calendar icon in Chrome, Edge and Safari: grey, so it shows on light and
+   dark themes. */
+:where(.nmr-date-input)::-webkit-calendar-picker-indicator {
+	cursor: pointer;
+	filter: invert(0.5);
+	opacity: 0.7;
+}
+
+:where(.nmr-date-input)::-webkit-calendar-picker-indicator:hover {
+	opacity: 1;
+}
+
+/* Day / month / year lists that replace the date field. No background or
+   text color: the list of options keeps the browser colors, readable on any
+   theme. */
+:where(.nmr-date-fallback) {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5em;
+}
+
+:where(.nmr-date-select) {
+	flex: 1;
+	min-width: 5em;
+	padding: 0.5em;
+	border: 1px solid var(--nmr-border);
+	border-radius: 0.375em;
+	font-family: inherit;
+	font-size: inherit;
+}
+
+@media (max-width: 40em) {
+
+	:where(.nmr-date-input, .nmr-date-select) {
+		min-height: 48px;
+	}
+}
+
+:where(.nmr-date-error) {
+	margin-block-start: 0.5em;
+	font-size: 0.875em;
+}
+
+:where(.nmr-birth-date .nmr-results > * + *) {
+	margin-block-start: 1em;
+}
+
+/* Chart: at most 500 px wide at a 16 px font. Inside the SVG, sizes are in
+   its own units (viewBox 500 × 500) and scale with it, as in the prototype. */
+:where(.nmr-birth-chart) {
+	max-width: 31.25em;
+	margin-inline: auto;
+	animation: nmr-zoom-in 0.8s ease-out both;
+}
+
+:where(.nmr-birth-chart-svg) {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+:where(.nmr-chart-bg) {
+	fill: var(--nmr-fill-subtle);
+}
+
+:where(.nmr-chart-circle) {
+	stroke: var(--nmr-border);
+}
+
+:where(.nmr-chart-triangle) {
+	stroke: var(--nmr-faint);
+}
+
+:where(.nmr-chart-label) {
+	fill: var(--nmr-muted);
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+:where(.nmr-chart-sub) {
+	fill: var(--nmr-muted);
+	font-size: 20px;
+	font-weight: 500;
+}
+
+:where(.nmr-chart-final) {
+	fill: currentColor;
+	font-size: 30px;
+	font-weight: 700;
+}
+
+/* Circle and triangle are drawn by an animation, then the texts and the
+   life cycles button fade in. */
+:where(.nmr-draw) {
+	stroke-dasharray: 1500;
+	animation: nmr-draw 2s ease-out both;
+}
+
+:where(.nmr-draw-late) {
+	animation-delay: 0.5s;
+}
+
+:where(.nmr-chart-texts) {
+	animation: nmr-fade-in 1s 1s ease-out both;
+}
+
+:where(.nmr-cycles) {
+	text-align: center;
+	animation: nmr-fade-in 1s 1.5s ease-out both;
+}
+
+/* Life cycles table: at most 550 px wide at a 16 px font. */
+:where(.nmr-cycles-panel) {
+	display: flex;
+	justify-content: center;
+	margin-block-start: 1.5em;
+}
+
+:where(.nmr-cycles-table) {
+	max-width: 34.375em;
+}
+
+:where(.nmr-cycles-table th, .nmr-cycles-table td) {
+	padding: 0.85em 1em;
+}
+
+:where(.nmr-cycles-table td:first-child) {
+	font-weight: 500;
+	text-align: start;
+}
+
+/* Knowledge base. */
+:where(.nmr-kb-intro) {
+	margin-block-end: 1.5em;
+	font-size: 0.875em;
+}
+
+:where(.nmr-kb-note) {
+	margin-block-end: 1.5em;
+	padding: 1em;
+	border: 1px solid var(--nmr-border);
+	border-radius: 0.5em;
+	background: var(--nmr-fill);
+	font-size: 0.875em;
+}
+
+/* minmax(0, 1fr): the meanings table must not widen the sections. */
+:where(.nmr-kb-sections) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1em;
+}
+
+:where(.nmr-kb-section) {
+	border: 1px solid var(--nmr-border);
+	border-radius: 0.5em;
+	background: var(--nmr-fill-subtle);
+}
+
+/* Title and description on the left, the arrow on the right. The arrow is
+   positioned absolutely: many themes set summary { display: list-item }
+   (normalize.css), which would win over a grid or flex layout here. */
+:where(.nmr-kb-summary) {
+	position: relative;
+	padding: 1em 2.75em 1em 1em;
+	cursor: pointer;
+	list-style: none;
+}
+
+:where(.nmr-kb-summary)::-webkit-details-marker {
+	display: none;
+}
+
+:where(.nmr-kb-title) {
+	margin: 0;
+	font-size: 1em;
+	font-weight: 600;
+}
+
+:where(.nmr-kb-description) {
+	display: block;
+	margin-block-start: 0.25em;
+	font-size: 0.875em;
+}
+
+:where(.nmr-kb-marker) {
+	position: absolute;
+	inset-block-start: 1em;
+	inset-inline-end: 1em;
+	color: var(--nmr-muted);
+	transition: transform 0.15s;
+	user-select: none;
+}
+
+:where(.nmr-kb-section[open] .nmr-kb-marker) {
+	transform: rotate(180deg);
+}
+
+:where(.nmr-kb-content) {
+	padding: 0 1em 1em;
+}
+
+:where(.nmr-kb-text + .nmr-kb-text) {
+	margin-block-start: 0.75em;
+}
+
+:where(.nmr-kb-part) {
+	margin-block-start: 1.25em;
+}
+
+:where(.nmr-kb-subtitle) {
+	margin: 0;
+	font-size: 1em;
+	font-weight: 600;
+}
+
+:where(.nmr-kb-cycles) {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr));
+	gap: 0.75em;
+	margin-block-start: 0.75em;
+}
+
+:where(.nmr-kb-cycle) {
+	padding: 0.75em;
+	border: 1px solid var(--nmr-border);
+	border-radius: 0.5em;
+	background: var(--nmr-fill);
+}
+
+:where(.nmr-kb-cycle-name) {
+	font-size: 0.75em;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+:where(.nmr-kb-cycle-numbers) {
+	font-size: 1.125em;
+	font-weight: 600;
+}
+
+:where(.nmr-kb-cycle-text) {
+	margin-block-start: 0.25em;
+	font-size: 0.875em;
+}
+
+/* Meanings table: scrolls sideways on narrow screens. Positive column
+   green, middle point grey, negative column red. */
+:where(.nmr-kb-table-wrap) {
+	overflow-x: auto;
+}
+
+/* border-box: the theme's table border must not stick out of the 100%
+   width by 1px, which would add a scrollbar on systems that show them. */
+:where(.nmr-kb-table) {
+	box-sizing: border-box;
+	font-size: 0.875em;
+}
+
+:where(.nmr-kb-table th, .nmr-kb-table td) {
+	padding: 0.5em;
+	text-align: start;
+	vertical-align: top;
+}
+
+:where(.nmr-kb-number) {
+	font-weight: 600;
+}
+
+:where(.nmr-kb-table th.nmr-kb-positive) {
+	background: rgba(var(--nmr-fill-green), 0.12);
+	color: var(--nmr-green);
+}
+
+:where(.nmr-kb-table td.nmr-kb-positive) {
+	background: rgba(var(--nmr-fill-green), 0.06);
+}
+
+:where(.nmr-kb-table th.nmr-kb-middle) {
+	background: var(--nmr-fill-strong);
+}
+
+:where(.nmr-kb-table td.nmr-kb-middle) {
+	background: var(--nmr-fill);
+}
+
+:where(.nmr-kb-table th.nmr-kb-negative) {
+	background: rgba(var(--nmr-fill-red), 0.12);
+	color: var(--nmr-red);
+}
+
+:where(.nmr-kb-table td.nmr-kb-negative) {
+	background: rgba(var(--nmr-fill-red), 0.06);
+}
+
+:where(.nmr-kb-small) {
+	margin-block-start: 0.75em;
+	font-size: 0.75em;
+}
+
+:where(.nmr-kb-footer) {
+	margin-block-start: 2em;
+	padding-block-start: 1.5em;
+	border-block-start: 1px solid var(--nmr-border);
+	font-size: 0.875em;
+}
+
+:where(.nmr-kb-footer-title) {
+	font-weight: 600;
+}
+
 /* PDF pages of the squares, built off screen and drawn by html2canvas. A
    fixed 800 px page with a 16 px font, as in the prototype, so sizes are in
    px here. */
@@ -388,10 +733,38 @@
 	}
 }
 
+@keyframes nmr-zoom-in {
+
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes nmr-draw {
+
+	from {
+		stroke-dashoffset: 1500;
+	}
+
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 
-	:where(.nmr-fade-in) {
+	:where(.nmr-fade-in, .nmr-birth-chart, .nmr-draw, .nmr-chart-texts, .nmr-cycles) {
 		animation: none;
+	}
+
+	:where(.nmr-kb-marker) {
+		transition: none;
 	}
 }
 

@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: Polish\n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-10T20:55:51+00:00\n"
+"PO-Revision-Date: 2026-12-10T23:57:09+00:00\n"
 "POT-Creation-Date: 2026-12-10T20:18:02+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "Project-Id-Version: Numerologia 0.1.0\n"
@@ -23,6 +23,14 @@ msgstr "Numerologia"
 msgid "Numerology tools: G-NPS calculator, Pythagorean square, magic square, birth date analysis and knowledge base."
 msgstr "Narzędzia numerologiczne: kalkulator G-NPS, kwadrat pitagorejski, kwadrat magiczny, analiza daty urodzenia i baza wiedzy."
 
+#: includes/tools/birth-date.php:35
+msgid "Enter your date of birth:"
+msgstr "Wprowadź swoją datę urodzenia:"
+
+#: includes/tools/birth-date.php:39
+msgid "Analyze"
+msgstr "Analizuj"
+
 #: includes/tools/calculator.php:30
 msgid "Enter a name or names"
 msgstr "Wpisz imię lub imiona"
@@ -35,6 +43,244 @@ msgstr "np. Jan Dawid Kowalski"
 #: includes/tools/calculator.php:34
 msgid "Calculate"
 msgstr "Oblicz"
+
+#: includes/tools/knowledge-base.php:24
+msgid "Cycle of Nature"
+msgstr "Cykl Natury"
+
+#: includes/tools/knowledge-base.php:24
+msgid "Impulse, relationship, expression."
+msgstr "Impuls, relacja, ekspresja."
+
+#: includes/tools/knowledge-base.php:25
+msgid "Cycle of the Human"
+msgstr "Cykl Człowieka"
+
+#: includes/tools/knowledge-base.php:25
+msgid "Structure, change, responsibility, reflection."
+msgstr "Struktura, zmiana, odpowiedzialność, refleksja."
+
+#: includes/tools/knowledge-base.php:26
+msgid "Cycle “beyond”"
+msgstr "Cykl „ponad”"
+
+#: includes/tools/knowledge-base.php:26
+msgid "Influence, universalism, inspiration, fulfilment."
+msgstr "Wpływ, uniwersalizm, inspiracja, realizacja."
+
+#: includes/tools/knowledge-base.php:33
+msgid "Initiative, independence, creativity, pioneering."
+msgstr "Inicjatywa, samodzielność, twórczość, pionierstwo."
+
+#: includes/tools/knowledge-base.php:34
+msgid "Passivity / “dormancy”, limited action."
+msgstr "Bierność / „uśpienie”, ograniczenie działania."
+
+#: includes/tools/knowledge-base.php:35
+msgid "Egoism, domination, pride, forcing one’s own will."
+msgstr "Egoizm, dominacja, pycha, forsowanie własnej woli."
+
+#: includes/tools/knowledge-base.php:39
+msgid "Cooperation, sensitivity, bringing perspectives together."
+msgstr "Współpraca, wyczucie, łączenie perspektyw."
+
+#: includes/tools/knowledge-base.php:40
+msgid "Submissiveness, lukewarmness, no direction of one’s own."
+msgstr "Uległość, letniość, brak własnego kierunku."
+
+#: includes/tools/knowledge-base.php:41
+msgid "Excessive criticism, dependence on opinions, posing."
+msgstr "Nadmierny krytycyzm, zależność od opinii, pozowanie."
+
+#: includes/tools/knowledge-base.php:45
+msgid "Expression, humor, communication, creative action."
+msgstr "Ekspresja, humor, komunikacja, twórcze działanie."
+
+#: includes/tools/knowledge-base.php:46
+msgid "Apathy towards beauty/art, chaos and absent-mindedness."
+msgstr "Apatia wobec piękna/sztuki, chaos i roztargnienie."
+
+#: includes/tools/knowledge-base.php:47
+msgid "Distraction, hedonism, wasting energy."
+msgstr "Rozproszenie, hedonizm, marnowanie energii."
+
+#: includes/tools/knowledge-base.php:51
+msgid "Work, structure, responsibility, consistency."
+msgstr "Praca, struktura, odpowiedzialność, konsekwencja."
+
+#: includes/tools/knowledge-base.php:52
+msgid "A sense of being enslaved, no growth or interests."
+msgstr "Poczucie zniewolenia, brak rozwoju i zainteresowań."
+
+#: includes/tools/knowledge-base.php:53
+msgid "Rigidity, excessive control, the “burden” of duties."
+msgstr "Sztywność, nadmierna kontrola, „ciężar” obowiązków."
+
+#: includes/tools/knowledge-base.php:57
+msgid "Change, curiosity, magnetism, seeking experiences."
+msgstr "Zmiana, ciekawość, magnetyzm, poszukiwanie doświadczeń."
+
+#: includes/tools/knowledge-base.php:58
+msgid "Routine without purpose or chaos without reflection."
+msgstr "Rutyna bez celu albo chaos bez refleksji."
+
+#: includes/tools/knowledge-base.php:59
+msgid "Instability, impulsiveness, manipulation."
+msgstr "Brak stabilności, impulsywność, manipulacja."
+
+#: includes/tools/knowledge-base.php:63
+msgid "Care, harmony, family, social responsibility."
+msgstr "Opieka, harmonia, rodzina, odpowiedzialność społeczna."
+
+#: includes/tools/knowledge-base.php:64
+msgid "Overload of roles, neglecting oneself."
+msgstr "Przeciążenie rolami, zaniedbanie siebie."
+
+#: includes/tools/knowledge-base.php:65
+msgid "Imposing one’s will, worrying, need for recognition."
+msgstr "Narzucanie woli, zamartwianie się, potrzeba uznania."
+
+#: includes/tools/knowledge-base.php:69
+msgid "Reflection, wisdom, self-discipline, depth."
+msgstr "Refleksja, mądrość, samodyscyplina, głębia."
+
+#: includes/tools/knowledge-base.php:70
+msgid "Closed-off emotions, “dreaming without doing”."
+msgstr "Zamknięcie emocji, „marzycielstwo bez czynu”."
+
+#: includes/tools/knowledge-base.php:71
+msgid "Cynicism, isolation, chaotic interests."
+msgstr "Cynizm, izolacja, chaos w zainteresowaniach."
+
+#: includes/tools/knowledge-base.php:75
+msgid "Effectiveness, management, carrying out plans, influence."
+msgstr "Skuteczność, zarządzanie, realizacja planów, wpływ."
+
+#: includes/tools/knowledge-base.php:76
+msgid "A sense of “bad luck”, no stable ground."
+msgstr "Poczucie „pecha”, brak stabilnego gruntu."
+
+#: includes/tools/knowledge-base.php:77
+msgid "Ruthlessness, abuse, materialism without ethics."
+msgstr "Bezwzględność, nadużycia, materializm bez etyki."
+
+#: includes/tools/knowledge-base.php:81
+msgid "Humanitarianism, a broad perspective, empathy."
+msgstr "Humanitaryzm, szeroka perspektywa, empatia."
+
+#: includes/tools/knowledge-base.php:82
+msgid "Giving in to passions and to pressure from others."
+msgstr "Uległość wobec namiętności i presji otoczenia."
+
+#: includes/tools/knowledge-base.php:83
+msgid "Sarcasm, playing interests against each other, destructive ambition."
+msgstr "Sarkazm, gra interesów, destrukcyjna ambicja."
+
+#: includes/tools/knowledge-base.php:87
+msgid "Inspiration, intuition, dynamic ideas, a “spark” for others."
+msgstr "Inspiracja, intuicja, dynamika idei, „iskra” dla innych."
+
+#: includes/tools/knowledge-base.php:88
+msgid "Doubt, dependence, putting off action."
+msgstr "Zwątpienie, zależność, odkładanie działania."
+
+#: includes/tools/knowledge-base.php:89
+msgid "Escape into extremes, self-destruction, lack of ethics."
+msgstr "Ucieczka w skrajności, autodestrukcja, brak etyki."
+
+#: includes/tools/knowledge-base.php:93
+msgid "Great achievement, building on a large scale, agency."
+msgstr "Wielka realizacja, budowanie na dużą skalę, sprawczość."
+
+#: includes/tools/knowledge-base.php:94
+msgid "Inertia, overload, low mood and energy."
+msgstr "Bezwład, przeciążenie, spadek nastroju i energii."
+
+#: includes/tools/knowledge-base.php:95
+msgid "Risk of destruction, abuse and irresponsibility."
+msgstr "Ryzyko destrukcji, nadużyć i braku odpowiedzialności."
+
+#: includes/tools/knowledge-base.php:102
+msgid "Collected explanations and summaries of the key concepts."
+msgstr "Zebrane wyjaśnienia i skróty najważniejszych pojęć."
+
+#: includes/tools/knowledge-base.php:107
+msgid "Note: the descriptions below are <strong>an educational adaptation</strong> (paraphrase/summary). If you want to paste verbatim text from a publication, make sure you have the rights to it."
+msgstr "Uwaga: poniższe opisy są <strong>opracowaniem edukacyjnym</strong> (parafraza/skrót). Jeśli chcesz wkleić dosłowny tekst z publikacji, upewnij się, że masz do niego prawa."
+
+#: includes/tools/knowledge-base.php:116
+msgid "What is numerology?"
+msgstr "Czym jest numerologia?"
+
+#: includes/tools/knowledge-base.php:117
+msgid "Introduction: why we calculate numbers and how to understand “vibrations”."
+msgstr "Wprowadzenie: po co liczymy liczby i jak rozumieć „wibracje”."
+
+#: includes/tools/knowledge-base.php:121
+msgid "Numerology is a system of symbolic interpretation in which numbers are assigned specific qualities (e.g. traits, tendencies, ways of acting). In practice you will often come across the “vibrational” approach: a number is treated as a shorthand description of an energy that can manifest itself in various forms."
+msgstr "Numerologia to system interpretacji symbolicznej, w którym liczbom przypisuje się określone jakości (np. cechy, skłonności, style działania). W praktyce często spotkasz podejście „wibracyjne”: liczba jest traktowana jako skrótowy opis energii, która może się przejawiać w różnych formach."
+
+#: includes/tools/knowledge-base.php:122
+msgid "Keep in mind that most meanings of numbers describe three perspectives: the supportive aspect (positive), difficulties (negative) and the state “in between” (stagnation / inertia)."
+msgstr "Warto pamiętać, że większość znaczeń liczb opisuje trzy perspektywy: aspekt wspierający (pozytywny), trudności (negatywny) oraz stan „pośrodku” (stagnacyjny / bezwład)."
+
+#: includes/tools/knowledge-base.php:128
+msgid "The Law of Vibration (poles and the “middle point”)"
+msgstr "Prawo Wibracji (bieguny i „punkt środkowy”)"
+
+#: includes/tools/knowledge-base.php:129
+msgid "Why the same number can be “bright”, “dark” and “neutral”."
+msgstr "Dlaczego ta sama liczba bywa „jasna”, „ciemna” i „neutralna”."
+
+#: includes/tools/knowledge-base.php:133
+msgid "The law of vibration can be understood as a principle of opposites: what manifests itself in one direction has its counterpart on the other side. In the interpretation of numbers this means that a given vibration can reveal itself as a constructive trait or as a hindering extreme."
+msgstr "Prawo wibracji można rozumieć jako zasadę przeciwieństw: to, co przejawia się w jednym kierunku, ma swój odpowiednik po drugiej stronie. W interpretacji liczb oznacza to, że dana wibracja może ujawniać się jako cecha budująca albo jako skrajność utrudniająca."
+
+#: includes/tools/knowledge-base.php:134
+msgid "Between the extremes there is also the “point where the pendulum stops” – a state of inertia and stagnation, when the energy goes neither towards growth nor towards destruction. This often shows itself as a lack of initiative, procrastination, being “stuck”."
+msgstr "Pomiędzy skrajnościami istnieje też „punkt zatrzymania wahadła” – stan bezwładności i stagnacji, gdy energia nie idzie ani w stronę rozwoju, ani w stronę destrukcji. To często objawia się brakiem inicjatywy, odwlekaniem, „utknięciem”."
+
+#: includes/tools/knowledge-base.php:137
+msgid "Three cycles of numbers"
+msgstr "Trzy cykle liczb"
+
+#: includes/tools/knowledge-base.php:153
+msgid "Meanings of numbers (1–9, 11, 22) — summary"
+msgstr "Znaczenia liczb (1–9, 11, 22) — skrót"
+
+#: includes/tools/knowledge-base.php:154
+msgid "Table: positive / shadow / middle point."
+msgstr "Tabela: pozytyw / cień / punkt środkowy."
+
+#: includes/tools/knowledge-base.php:162
+#: assets/js/tools/birth-date.js:165
+#: assets/js/tools/squares.js:130
+msgid "Number"
+msgstr "Liczba"
+
+#: includes/tools/knowledge-base.php:163
+msgid "Positive aspect (examples)"
+msgstr "Aspekt dodatni (przykładowo)"
+
+#: includes/tools/knowledge-base.php:164
+msgid "Middle point"
+msgstr "Punkt środkowy"
+
+#: includes/tools/knowledge-base.php:165
+msgid "Negative aspect (examples)"
+msgstr "Aspekt ujemny (przykładowo)"
+
+#: includes/tools/knowledge-base.php:180
+msgid "This summary is educational — interpretations are conventional and depend on the school of numerology."
+msgstr "Skrót ma charakter edukacyjny — interpretacje są umowne i zależą od szkoły numerologicznej."
+
+#: includes/tools/knowledge-base.php:186
+msgid "Sources / authorship"
+msgstr "Źródła / autorstwo"
+
+#: includes/tools/knowledge-base.php:187
+msgid "If you add quotations, respect copyright and cite your sources."
+msgstr "Jeśli dodajesz cytaty, stosuj prawa autorskie i podawaj źródła."
 
 #: includes/tools/squares.php:36
 msgid "Enter text"
@@ -53,6 +299,127 @@ msgstr "np. Jan Kowalski"
 #: includes/tools/squares.php:45
 msgid "Generate squares"
 msgstr "Generuj Kwadraty"
+
+#: assets/js/tools/birth-date.js:129
+#: assets/js/tools/birth-date.js:229
+msgid "Day"
+msgstr "Dzień"
+
+#: assets/js/tools/birth-date.js:130
+#: assets/js/tools/birth-date.js:234
+msgid "Month"
+msgstr "Miesiąc"
+
+#: assets/js/tools/birth-date.js:131
+#: assets/js/tools/birth-date.js:250
+msgid "Year"
+msgstr "Rok"
+
+#: assets/js/tools/birth-date.js:155
+msgid "I - month number"
+msgstr "I - liczba miesiąca"
+
+#: assets/js/tools/birth-date.js:156
+msgid "II - day number"
+msgstr "II - liczba dnia"
+
+#: assets/js/tools/birth-date.js:157
+msgid "III - year number"
+msgstr "III - liczba roku"
+
+#: assets/js/tools/birth-date.js:158
+msgid "IV - date number"
+msgstr "IV - liczba daty"
+
+#: assets/js/tools/birth-date.js:164
+msgid "Life cycle"
+msgstr "Cykl życia"
+
+#. translators: Column of the life cycles table: the years of age ruled by the number, e.g. 1-27.
+#: assets/js/tools/birth-date.js:167
+msgid "Rules (years of age)"
+msgstr "Włada (lata życia)"
+
+#: assets/js/tools/birth-date.js:182
+msgid "Show life cycles"
+msgstr "Pokaż Cykle życia"
+
+#: assets/js/tools/birth-date.js:183
+msgid "Hide life cycles"
+msgstr "Ukryj Cykle życia"
+
+#: assets/js/tools/birth-date.js:236
+msgid "January"
+msgstr "Styczeń"
+
+#: assets/js/tools/birth-date.js:237
+msgid "February"
+msgstr "Luty"
+
+#: assets/js/tools/birth-date.js:238
+msgid "March"
+msgstr "Marzec"
+
+#: assets/js/tools/birth-date.js:239
+msgid "April"
+msgstr "Kwiecień"
+
+#: assets/js/tools/birth-date.js:240
+msgid "May"
+msgstr "Maj"
+
+#: assets/js/tools/birth-date.js:241
+msgid "June"
+msgstr "Czerwiec"
+
+#: assets/js/tools/birth-date.js:242
+msgid "July"
+msgstr "Lipiec"
+
+#: assets/js/tools/birth-date.js:243
+msgid "August"
+msgstr "Sierpień"
+
+#: assets/js/tools/birth-date.js:244
+msgid "September"
+msgstr "Wrzesień"
+
+#: assets/js/tools/birth-date.js:245
+msgid "October"
+msgstr "Październik"
+
+#: assets/js/tools/birth-date.js:246
+msgid "November"
+msgstr "Listopad"
+
+#: assets/js/tools/birth-date.js:247
+msgid "December"
+msgstr "Grudzień"
+
+#: assets/js/tools/birth-date.js:311
+msgid "Please select a date of birth."
+msgstr "Proszę wybrać datę urodzenia."
+
+#: assets/js/tools/birth-date.js:315
+msgid "The date entered is invalid."
+msgstr "Wprowadzona data jest nieprawidłowa."
+
+#. translators: %d: number of days in the selected month.
+#: assets/js/tools/birth-date.js:346
+#, js-format
+msgid "The selected month has only %d day."
+msgid_plural "The selected month has only %d days."
+msgstr[0] "Wybrany miesiąc ma tylko %d dzień."
+msgstr[1] "Wybrany miesiąc ma tylko %d dni."
+msgstr[2] "Wybrany miesiąc ma tylko %d dni."
+
+#: assets/js/tools/birth-date.js:374
+msgid "Analyzing…"
+msgstr "Analizuję..."
+
+#: assets/js/tools/birth-date.js:383
+msgid "Analysis results are ready."
+msgstr "Wyniki analizy są gotowe."
 
 #. translators: 1: Soma value of the first letter, 2: Soma value of the last letter.
 #: assets/js/tools/calculator.js:29
@@ -216,10 +583,6 @@ msgstr[2] "Można przetworzyć maksymalnie %d słów."
 #, js-format
 msgid "Magic square for: \"%s\""
 msgstr "Kwadrat Magiczny dla: \"%s\""
-
-#: assets/js/tools/squares.js:130
-msgid "Number"
-msgstr "Liczba"
 
 #: assets/js/tools/squares.js:157
 msgid "Arrows"

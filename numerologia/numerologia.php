@@ -24,6 +24,8 @@ define( 'NUMEROLOGIA_DIR', plugin_dir_path( __FILE__ ) );
 require_once NUMEROLOGIA_DIR . 'includes/assets.php';
 require_once NUMEROLOGIA_DIR . 'includes/tools/calculator.php';
 require_once NUMEROLOGIA_DIR . 'includes/tools/squares.php';
+require_once NUMEROLOGIA_DIR . 'includes/tools/birth-date.php';
+require_once NUMEROLOGIA_DIR . 'includes/tools/knowledge-base.php';
 require_once NUMEROLOGIA_DIR . 'includes/shortcodes.php';
 
 /**
